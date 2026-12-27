@@ -20,56 +20,61 @@ body{margin:0;background:var(--bg);color:var(--text);
 button{font-family:inherit;cursor:pointer}
 .num{font-variant-numeric:tabular-nums}
 
-/* ═══ LAYOUT ═══ */
-.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 80px;
-  display:grid;grid-template-columns:380px minmax(0,1fr);gap:18px;align-items:start}
-.leftcol{position:sticky;top:70px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.rail{display:flex;flex-direction:column;gap:12px}
-.wrap.creating{display:block;max-width:1180px}
-.wrap.creating .leftcol{position:static}
-.onboarding .topbar{display:none}
-@media(max-width:820px){
-  .wrap{grid-template-columns:1fr;padding-top:10px}
-  .leftcol{position:static}
-  .railcards{display:grid;grid-template-columns:1fr;gap:12px}
+/* La decisión y el último resultado siempre comparten la primera fila de juego. */
+.wrap{max-width:1180px;margin:auto;padding:20px 24px 60px;display:grid;grid-template-columns:1fr 1.12fr;gap:20px 24px;align-items:start}
+.rail{grid-column:1/-1}
+.wrap.creating{display:block;padding:0 24px}
+.creating .news-col,.creating #standings,.creating .rail{display:none}
+.decision-col,.news-col{min-width:0}
+.num, .quickstat strong{font-variant-numeric:tabular-nums}
+button{color:inherit}
+body{--dim2:#746e85;--blue:#6545f5;--blue2:#5034ca;background:#f6f5fb;color:var(--brand-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.onboarding{background:radial-gradient(ellipse at 85% 40%,#eee9ff,transparent 58%),#fbfaff}
+@media(max-width:850px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 14px 40px;max-width:640px}
+  .decision-col,.news-col{display:contents}
+  #recap{grid-row:2}
+  #controls{grid-row:3}
+  #feed{grid-row:4}
+  #standings{grid-row:5}
+  .creating .decision-col{display:block}
+  .wrap.creating{padding:0 18px}
 }
 
 /* ═══ TARJETAS BASE ═══ */
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(20,32,27,.06)}
 
 /* ═══ PERFIL (rail) ═══ */
-.pcover{height:56px;background:linear-gradient(120deg,#4326C7,#7D63FF 62%,#FFB000)}
-.pbody{padding:0 16px 14px;margin-top:-26px}
-.pavatar{width:60px;height:60px;border-radius:50%;background:#fff;border:3px solid #fff;
-  display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;
-  background:linear-gradient(135deg,#7D63FF,#4326C7)}
-.pname{font-weight:700;font-size:16.5px;margin-top:7px}
-.phead{font-size:12.5px;color:var(--text);margin-top:1px}
-.psub{font-size:11.5px;color:var(--dim);margin-top:2px}
-.pbadge{display:inline-block;background:#F0ECFF;color:var(--blue);border:1px solid #D8CFFF;
-  font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 7px;margin-top:6px}
-.pbadge.mg{background:#FBF3E4;color:var(--gold);border-color:#EFDFB9}
-.pstats{border-top:1px solid var(--line);margin-top:11px;padding-top:9px;display:grid;gap:5px}
+.gamebar{padding:18px 22px 14px;display:grid;grid-template-columns:1fr 1.65fr;align-items:center;gap:14px 22px}
+.gameinfo{display:flex;align-items:center;gap:13px;min-width:0}
+.pavatar{width:50px;height:50px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#8669ff,#5028d5);color:white;display:grid;place-items:center;font-size:17px;font-weight:850}
+.bioline{flex:1;min-width:0}
+.bioline b,.bioline small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bioline b{font-size:17px;letter-spacing:-.03em}
+.bioline b span,.bioline small{font-size:12px;font-weight:500;letter-spacing:0;color:var(--dim)}
+.profile-toggle{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 10px;background:#f4f1ff;border:0;border-radius:9px;color:var(--blue2);font-weight:700;font-size:12px}
+.profile-toggle[aria-expanded=true] svg,.year[open] svg{transform:rotate(180deg)}
+.quickstats{display:grid;grid-template-columns:repeat(6,1fr);align-items:center;text-align:center}
+.quickstat{border-left:1px solid var(--line);min-width:0}
+.quickstat span{font-size:11px;color:var(--dim)}
+.quickstat strong{font-size:17px;display:block;font-weight:800;letter-spacing:-.03em}
+.quickstat strong small{color:var(--dim2);font-size:11px}
+.quickstat:nth-last-child(-n+2){color:var(--blue2)}
+.quickstat.low strong{color:var(--red)}
+.game-progress{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:12px}
+.game-progress span{color:var(--dim);font-size:11px}
+.steps{flex:1;display:flex;gap:4px}
+.steps i{flex:1;height:6px;border-radius:4px;background:#ede9f7}
+.steps .done{background:var(--blue)}
+.steps .now{background:var(--amber)}
+.extra-stats:not([hidden]){grid-column:1/-1;display:grid;gap:20px;grid-template-columns:1fr 1.5fr;border-top:1px solid var(--line);padding-top:18px}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.goal{display:flex;align-items:center;gap:6px;background:#f7f6fb;border-radius:8px;padding:7px;font-size:11px;color:var(--dim)}
+.goal.earned{background:#fff5da;color:#854400;font-weight:650}
+.goal span{font-size:15px}
 .pstat{display:flex;justify-content:space-between;font-size:12px}
 .pstat span{color:var(--dim)}
 .pstat b{font-weight:700}
-.pstat b.gr{color:var(--green)}
-.ratingrow{display:flex;align-items:center;gap:11px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.ovrbox{width:66px;height:66px;flex:0 0 66px;border-radius:14px;background:linear-gradient(145deg,#7D63FF,#4326C7);color:#fff;display:grid;place-items:center;align-content:center;box-shadow:0 7px 15px rgba(108,77,255,.24)}
-.ovrbox b{font-size:27px;line-height:1;font-weight:900}.ovrbox span{font-size:8px;font-weight:900;letter-spacing:.16em;margin-top:2px}
-.identitymeta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;min-width:0}
-.identitymeta span{color:var(--dim2);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.identitymeta b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.quickstats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:11px}
-.quickstat{background:#F7F6F4;border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0}
-.quickstat span{display:block;color:var(--dim2);font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-.quickstat b{display:block;margin-top:1px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.quickstat.energy b{color:var(--green)}
-.quickstat.energy.low b{color:var(--red)}
-.profile-more{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
-.profile-more summary{list-style:none;cursor:pointer;text-align:center;color:var(--dim);font-size:11.5px;font-weight:700}
-.profile-more summary::-webkit-details-marker{display:none}
-.profile-more[open] summary{margin-bottom:8px;color:var(--text)}
 .mini-meters{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:grid;gap:7px}
 .mm .t{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-bottom:2px;font-weight:600}
 .mm .bar{height:5px;background:#EDEBE7;border-radius:3px;overflow:hidden}
@@ -79,67 +84,96 @@ button{font-family:inherit;cursor:pointer}
 .mm.warn i{background:var(--red)!important}
 .sideline{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:11.5px;color:var(--dim)}
 .sideline b{color:var(--text)}
-.trophy-card{padding:12px 14px}.trophy-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.trophy-head b{font-size:12px}.trophy-head span{font-size:9px;color:var(--dim2);font-weight:800}.trophy-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.trophy{min-width:0;aspect-ratio:1;border-radius:8px;background:#F7F6F4;border:1px solid var(--line);display:grid;place-items:center;font-size:17px}.trophy.locked{filter:grayscale(1);opacity:.34}.trophy-note{font-size:9px;color:var(--dim2);margin-top:7px}
-
-/* ═══ FEED ═══ */
-.feedcol{display:flex;flex-direction:column;gap:10px;min-width:0}
-.retirebtn{background:none;border:none;color:var(--dim2);font-size:11.5px;text-decoration:underline;padding:6px}
-
-/* siguiente proyecto: el bucle principal de la carrera */
-.careerpick{background:transparent;border:0;padding:2px 0}
-.careerhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:11px}
-.careerhead span{display:block;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.careerhead b{display:block;margin-top:2px;font-size:17px;line-height:1.2}
-.careerhead em{font-style:normal;color:var(--dim2);font-size:11px;white-space:nowrap}
-.careeropts{display:grid;gap:9px}
-.careeropt{display:flex;align-items:center;gap:10px;width:100%;background:#F7F5FF;border:1.5px solid #D8CFFF;border-left:5px solid var(--blue);
-  border-radius:12px;padding:12px;text-align:left;transition:border-color .12s,transform .12s,box-shadow .12s;box-shadow:0 5px 14px rgba(20,32,27,.05)}
-.careeropt:hover{border-color:var(--blue);transform:translateY(-1px);box-shadow:0 8px 18px rgba(20,32,27,.1)}
-.careeropt.stay,.careeropt.stableJob{border-left-color:#14201B;background:#F5F6F5}
-.careeropt.build{border-left-color:#B7770D;background:#FFFBF2}
-.careeropt.specialize,.careeropt.mentor{border-left-color:#9B5DE5;background:#FAF6FF}.careeropt.recover{border-left-color:#C97700;background:#FFF8E8}
-.careeropt .ico{width:34px;height:34px;flex:0 0 34px;border-radius:8px;background:#F0ECFF;display:grid;place-items:center;font-size:18px}
+.trophy-card{padding:12px 14px}.trophy-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.trophy-head b{font-size:12px}.trophy-head span{font-size:9px;color:var(--dim2);font-weight:800}
+.retirebtn{background:none;border:none;color:var(--dim);font-size:12px;padding:12px;text-decoration:underline}
+.careerhead{margin:4px 0 16px}
+.careerhead h2{font-size:clamp(23px,2.4vw,30px);line-height:1.15;letter-spacing:-.043em;margin:5px 0 0;font-weight:840}
+.careeropts{display:grid;gap:11px}
+.careeropt{display:flex;align-items:center;gap:15px;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;transition:border-color .15s,transform .15s,box-shadow .15s;box-shadow:0 3px 6px #28195406}
+.careeropt:hover,.pollopt:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 6px 16px #5632d415}
+.careeropt:active{transform:scale(.99)}
+.ico{width:50px;height:50px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#efeaff;font-weight:800;color:#5933df}
+.ico1{background:#e5f1ff}.ico2{background:#fff2cf}
 .careeropt .copy{min-width:0;flex:1}
-.careeropt .kind{display:block;color:var(--green);font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.careeropt b{display:block;font-size:13.5px;margin-top:1px}
-.careeropt small{display:block;color:var(--dim);font-size:11.5px;line-height:1.3;margin-top:1px}
-.careeropt .trade{display:inline-block;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:10px;color:var(--dim);font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;margin-top:6px}
-.careeropt .arr{color:var(--blue);font-size:20px;font-weight:800}
-.cyclecard{background:#14201B;color:#fff;border-radius:9px;padding:9px 11px;margin-bottom:8px;display:flex;align-items:center;gap:9px}
-.cyclecard .years{font-size:11px;font-weight:800;color:#E2D9FF;white-space:nowrap}
-.cyclecard .summary{font-size:11.5px;line-height:1.35;min-width:0}
-.cyclecard .summary b{color:#fff}
-.cyclecard .deltas{display:block;color:#B9C7C0;font-size:10.5px;margin-top:1px}
-
-/* trayectoria profesional acumulada */
-.careerlog{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(20,32,27,.06)}
-.careerlog-title{padding:13px 16px;border-bottom:2px solid var(--blue);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.careerlog-title b{font-size:15px}.careerlog-title span{color:var(--dim2);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.careerlog-empty{min-height:140px;display:grid;place-items:center;text-align:center;color:var(--dim2);font-size:12px;padding:22px}
-.careercols,.careerrow-main{display:grid;grid-template-columns:70px minmax(170px,1fr) 58px 78px 76px;gap:8px;align-items:center}
-.careercols{padding:8px 14px;background:#FAFAF9;color:var(--dim2);font-size:8.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.careerrow{padding:10px 14px;border-top:1px solid var(--line)}
-.careerrow:first-of-type{border-top:0}
-.careerage{background:#F1F0EE;border-radius:7px;padding:6px 4px;text-align:center;font-weight:800;font-size:11px}
-.careerjob{min-width:0}.careerjob b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.careerjob span{display:block;color:var(--dim);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-.levelpill,.comppill{border-radius:7px;text-align:center;padding:5px 4px;font-size:11px;font-weight:800}
-.levelpill{background:#F0ECFF;color:#4326C7}.comppill{background:#1E1930;color:#fff}.followpill{text-align:right;font-size:11px;font-weight:800;color:var(--blue)}
-.careerroute{margin:7px 0 0 78px;background:#F7F6F4;border-radius:7px;padding:6px 8px;color:var(--dim);font-size:10.5px}
-.careerevent{margin:6px 0 0 78px;background:#FFF7E2;border:1px solid #F0D899;border-radius:7px;padding:6px 8px;color:#70500A;font-size:10.5px}
-.worldpanel{background:#1E1930;color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 8px 22px rgba(30,25,48,.15)}.marketline{display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12)}.marketline>span{font-size:18px}.marketline b{display:block;color:#D8CFFF;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.marketline small{display:block;color:#E6E1F0;font-size:10.5px;line-height:1.4;margin-top:2px}.rival-head{display:flex;justify-content:space-between;margin:9px 0 6px}.rival-head b{font-size:10.5px}.rival-head span{font-size:8.5px;color:#ABA3BB}.rival-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rival{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px;align-items:center;background:rgba(255,255,255,.07);border-radius:8px;padding:7px}.rival-avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:900;color:#fff}.rival-copy{min-width:0}.rival-copy b{display:block;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rival-copy span{display:block;font-size:8px;color:#BDB5CC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rival-ovr{text-align:right}.rival-ovr b{display:block;font-size:12px;color:#FFCF66}.rival-ovr span{display:block;font-size:7px;color:#ABA3BB}
-@media(max-width:980px) and (min-width:821px){.wrap{grid-template-columns:340px minmax(0,1fr)}.careercols,.careerrow-main{grid-template-columns:62px minmax(120px,1fr) 48px 66px}.careercols span:last-child,.followpill{display:none}}
-@media(max-width:560px){.quickstats{grid-template-columns:1fr 1fr}.careercols,.careerrow-main{grid-template-columns:60px minmax(120px,1fr) 48px 62px}.careercols span:last-child,.followpill{display:none}.careerrow{padding:9px 10px}.careercols{padding:8px 10px}.careerroute,.careerevent{margin-left:68px}}
-
+.kind{display:block;color:var(--blue2);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.careeropt b{display:block;font-size:17px;line-height:1.22;margin-top:3px;letter-spacing:-.023em}
+.careeropt small{display:block;color:#615b70;font-size:13px;line-height:1.42;margin-top:4px}
+.arr{color:var(--blue);display:flex}
+.warning,.newsflash{background:#fff1ce;color:#784400;font-size:13px;border-radius:9px;padding:8px 11px;margin:10px 0}
+.newsflash{margin-bottom:0}
+.board,.history{margin-top:16px;padding:14px 18px}
+.boardtitle,.history h3{display:flex;align-items:center;justify-content:space-between;font-size:15px;letter-spacing:-.02em;margin:0 0 8px}
+.boardtitle span,.history h3 small{font-size:11px;font-weight:500;letter-spacing:0;color:var(--dim)}
+.rankrow{display:grid;grid-template-columns:22px 26px 1.25fr 1fr auto;align-items:center;gap:8px;color:#686277;padding:6px 8px;font-size:12px}
+.rankrow strong{color:var(--brand-ink);font-weight:680}
+.rankrow small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.rankrow.mine{color:var(--blue2);background:#f1edff;border-radius:9px}
+.rival-avatar{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-weight:700;font-size:10px;color:white!important}
+.recap{background:linear-gradient(112deg,#271e48,#41269c);border:0;color:#fff;padding:17px 20px;position:relative;overflow:hidden;margin-bottom:12px;animation:fi .22s ease-out}
+.recap::after{content:'';position:absolute;right:35px;bottom:15px;width:71px;height:13px;border-radius:6px;transform:skewX(-18deg);background:#ffffff0f;box-shadow:23px -27px #ffffff0f,46px -54px #ffffff0f}
+.recap.setback{background:linear-gradient(112deg,#2c1f46,#582960)}
+.result-meta{color:#d9cffd;font-size:12px}
+.result-meta b{color:#ffd47c}
+.headline{font-size:22px;font-weight:800;line-height:1.18;letter-spacing:-.035em;margin:5px 0 11px}
+.headline small{color:#ffdc84;font-size:15px;white-space:nowrap}
+.deltas{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:600}
+.deltas span{padding:4px 8px;background:#ffffff1a;border-radius:6px}
+.deltas .loss{color:#ffc6cd}
+.market{font-size:12px;margin:14px 3px;color:#5a536d}
+.market b{font-size:10px;display:inline-block;padding-right:6px;text-transform:uppercase;letter-spacing:.05em;color:var(--blue2)}
+.year{border-top:1px solid var(--line)}
+.year>summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;padding:10px 0;align-items:center;cursor:pointer;font-size:12px}
+.year>summary::-webkit-details-marker{display:none}
+.year>summary span,.year>summary small{color:var(--dim);font-size:11px;display:block}
+.year>summary strong,.year>summary svg{color:var(--blue2)}
+.history-text summary{color:var(--blue2);font-weight:700;cursor:pointer;margin-top:8px}
+.history-text{font-size:13px;line-height:1.62;background:#f6f4ff;padding:12px;border-radius:10px;margin-bottom:10px;white-space:pre-line}
+#feed .post{border-radius:16px;padding:19px;border:1px solid var(--line);box-shadow:0 5px 14px #2c1c4708}
+#feed .ptxt{line-height:1.54;font-size:14px}
+#feed .translatebtn{font-size:13px;padding:7px 0}
+#feed .preact{gap:7px;flex-wrap:wrap}
+.eventcard p{color:#524c62;font-size:15px;margin-bottom:20px}
+.eventcard .eyebrow{color:#945806}
+.eventcard .pollopt{padding:15px;border-radius:12px}
+.eventcard .pollopt b{font-size:15px;line-height:1.3}
+.eventcard .pollopt em{display:block;margin-top:5px;font-size:13px}
+@media(max-width:1020px){
+  .gamebar{grid-template-columns:1fr 1.45fr;padding:14px;gap:10px}
+  .quickstat span{font-size:10px}.quickstat strong{font-size:15px}
+}
+@media(max-width:850px){
+  .gamebar{grid-template-columns:minmax(0,1fr);padding:12px}
+  .extra-stats:not([hidden]){grid-template-columns:1fr}
+  .quickstats{margin:0 -6px;grid-template-columns:.75fr 1fr 1fr 1.32fr .88fr .92fr}
+  .quickstat:first-child{border:0}
+  .quickstat strong{font-size:14px}.quickstat strong small{display:none}
+  .pavatar{width:39px;height:39px;font-size:14px}
+  .bioline b{font-size:15px}
+  .steps{gap:2px}.steps i{height:5px}
+  .game-progress{font-size:11px;gap:9px}
+  .careerhead{margin:0 0 10px}.careerhead h2{font-size:23px}
+  .careeropts{gap:8px}
+  .careeropt{gap:10px;padding:12px;border-radius:12px}
+  .careeropt .ico{width:38px;height:38px;font-size:20px;border-radius:11px}
+  .careeropt b{font-size:15px}.careeropt small{font-size:12px}
+  .careeropt .kind{font-size:9px}
+  .recap{padding:12px 14px;margin-bottom:2px}
+  .headline{font-size:18px;margin:3px 0 8px}
+  .deltas{font-size:11px}.deltas span{padding:3px 5px}
+  .board,.history{margin-top:0;padding:13px}
+  .market{margin:4px 4px 16px}
+  .rankrow{grid-template-columns:16px 24px minmax(88px,1fr) .75fr auto;font-size:11px;padding:6px}
+  .year>summary{gap:6px}
+  #feed .post{padding:14px}
+}
+@media(max-width:390px){
+  .quickstat span{font-size:9px}.quickstat strong{font-size:13px}
+  .careeropt .arr{display:none}
+  .identity-actions .confirmbtn,.identity-actions .backbtn{padding:12px 10px;font-size:12px}
+  .hero-actions button{font-size:13px}
+}
 /* post */
 .post{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px 9px;animation:fi .3s ease}
-.post.past{cursor:pointer;padding:9px 12px;opacity:.72;animation:none}
-.post.past:not(.expanded) .ptxt,.post.past:not(.expanded) .vermas,
-.post.past:not(.expanded) .preact,.post.past:not(.expanded) .pcomments,
-.post.past:not(.expanded) .translatebtn,.post.past:not(.expanded)>div[style]{display:none}
-.post.past:not(.expanded) .pav{width:30px;height:30px;flex-basis:30px;font-size:10px}
-.post.past:not(.expanded) .pwho .h{display:none}
-.post.past:not(.expanded)::after{content:'Ver post';display:block;margin:3px 0 0 39px;color:var(--dim2);font-size:10px;font-weight:700}
-.post.past.expanded{opacity:1}
 @keyframes fi{from{opacity:0;transform:translateY(8px)}}
 .phd2{display:flex;gap:9px;align-items:flex-start}
 .pav{width:42px;height:42px;border-radius:50%;flex:0 0 42px;display:grid;place-items:center;
@@ -152,12 +186,6 @@ button{font-family:inherit;cursor:pointer}
 .pwho .t{font-size:11px;color:var(--dim2)}
 .ptxt{margin:9px 0 6px;font-size:13.5px;white-space:pre-line}
 .ptxt b{font-weight:700}
-.ptag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 7px;margin-bottom:6px}
-.ptag.g{background:#F0ECFF;color:#4326C7}
-.ptag.r{background:#FBE9EA;color:var(--red)}
-.ptag.o{background:#FBF3E4;color:var(--gold)}
-.ptag.p{background:#F1E9FC;color:var(--purple)}
-.ptag.b{background:#F0ECFF;color:var(--blue)}
 .preact{border-top:1px solid var(--line);margin-top:8px;padding-top:6px;
   display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim2)}
 .preact .ic{letter-spacing:-2px;margin-right:4px}
@@ -185,25 +213,46 @@ button{font-family:inherit;cursor:pointer}
 .btn.sec{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
 
 /* ═══ CREACIÓN ═══ */
-.startscreen{min-height:100vh;display:grid;place-items:center;padding:52px 18px;background:radial-gradient(circle at 12% 12%,#E9E2FF 0,transparent 30%),radial-gradient(circle at 92% 80%,#FFF0C9 0,transparent 27%)}
-.startinner{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.8fr);gap:70px;align-items:center}
-.hero-copy{text-align:left}.hero-brand{display:flex;align-items:center;gap:14px;margin-bottom:30px}.hero-kicker{display:inline-flex;align-items:center;gap:6px;border:1px solid #D8CFFF;background:#F7F5FF;color:#4326C7;border-radius:18px;padding:5px 10px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.hero-title{font-size:clamp(44px,6vw,70px);line-height:1.02;letter-spacing:-.06em;margin:0;font-weight:850;color:var(--brand-ink);max-width:670px}
-.hero-title em{color:var(--blue);font-style:normal}
-.hero-sub{max-width:610px;margin:22px 0;color:var(--dim);font-size:clamp(14px,1.6vw,17px);line-height:1.65}
-.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:210px;background:var(--brand-ink);color:#fff;border:0;border-radius:10px;padding:14px 22px;font-weight:850;font-size:15px;box-shadow:0 10px 24px rgba(20,32,27,.16)}
-.hero-cta::after{content:'→';color:#FFCF66;font-size:20px}.hero-cta:hover{background:#302844;transform:translateY(-1px)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.hero-secondary{background:transparent;color:var(--brand-ink);border:1.5px solid var(--brand-ink);border-radius:10px;padding:13px 19px;font-weight:800;font-size:13px}.hero-secondary:hover{background:#fff}
-.hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.hero-facts span{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:7px;padding:6px 9px;color:var(--dim);font-size:11px}.hero-facts b{color:var(--text)}
-.era-picker{margin:18px 0 12px}.era-picker>span{display:block;color:var(--dim2);font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.era-options{display:flex;flex-wrap:wrap;gap:6px}.era-btn{background:rgba(255,255,255,.7);border:1.5px solid var(--line2);border-radius:8px;padding:7px 10px;text-align:left}.era-btn b{display:block;font-size:11px}.era-btn small{display:block;color:var(--dim2);font-size:8.5px}.era-btn.sel{border-color:var(--blue);background:#F0ECFF;color:#4326C7}
-.challenge-banner{background:#FFF8E8;border:1px solid #F1D48A;border-radius:10px;padding:10px 12px;margin:0 0 16px;font-size:12.5px;color:#7A4A00;text-align:left;max-width:560px}
-.career-teaser{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(20,32,27,.13);overflow:hidden;transform:rotate(1deg)}
-.career-teaser::before{content:'';position:absolute;right:-45px;top:-45px;width:150px;height:150px;border-radius:50%;background:#FFF0C9}
-.teaser-cover{height:82px;background:linear-gradient(125deg,#1E1930,#4326C7)}
-.teaser-body{position:relative;padding:0 22px 22px}.teaser-avatar{width:76px;height:76px;border:4px solid #fff;border-radius:50%;margin-top:-38px;background:linear-gradient(145deg,#7D63FF,#4326C7);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900}.teaser-name{font-size:19px;font-weight:850;margin-top:8px}.teaser-headline{color:var(--dim);font-size:12px;margin-top:2px}.teaser-open{display:inline-block;margin-top:8px;border:1px solid #D8CFFF;color:#4326C7;background:#F0ECFF;border-radius:14px;padding:3px 9px;font-size:9px;font-weight:900;letter-spacing:.05em}
-.teaser-path{border-top:1px solid var(--line);margin-top:17px;padding-top:13px;display:grid;gap:8px}.teaser-row{display:grid;grid-template-columns:42px 1fr auto;gap:9px;align-items:center}.teaser-year{background:#F1F0EE;border-radius:6px;padding:5px 3px;text-align:center;font-size:10px;font-weight:800}.teaser-role b{display:block;font-size:11.5px}.teaser-role span{display:block;color:var(--dim2);font-size:9.5px}.teaser-level{color:var(--green);font-size:10px;font-weight:900}.teaser-dots{height:7px;margin-top:14px;background:radial-gradient(circle,var(--line2) 1.5px,transparent 1.6px) 0 0/10px 7px}
-.start-note{text-align:center;color:var(--dim2);font-size:11px;margin:7px 0 0}
-.realnames-note{max-width:460px;margin-top:10px;color:var(--dim2);font-size:9.5px;line-height:1.45}
+.startscreen{min-height:calc(100svh - 119px);display:flex;flex-direction:column;justify-content:center}
+.startinner{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:10px;padding:38px 0 56px}
+.hero-copy{position:relative;z-index:1;min-width:0}
+.hero-art{margin:0 -4% 0 -3%;pointer-events:none}
+.hero-art svg{width:100%;height:auto;display:block;overflow:visible}
+.hero-kicker,.eyebrow{display:flex;align-items:center;gap:9px;color:var(--blue2);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.hero-kicker:before{content:'';background:var(--blue);height:3px;width:24px;border-radius:4px}
+.hero-title{font-size:clamp(54px,6.45vw,82px);font-weight:900;letter-spacing:-.061em;word-spacing:.04em;line-height:1.04;margin:16px 0 25px}
+.hero-title em{display:inline-block;font-style:normal;color:var(--blue);position:relative}
+.hero-title em svg{width:88%;position:absolute;bottom:-12%;right:0}
+.hero-sub{max-width:465px;font-size:clamp(16px,1.4vw,18px);line-height:1.56;margin:0 0 28px;color:#564e6a}
+.era-picker{max-width:490px}
+.era-picker>span{display:block;font-size:13px;font-weight:750;margin:0 0 9px}
+.era-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.era-btn{position:relative;padding:13px;background:#fff;border:1px solid #dcd7e9;border-radius:13px;text-align:left;transition:background .16s}
+.era-btn b{display:block;font-size:18px;line-height:1.15;letter-spacing:-.03em}
+.era-btn small{display:block;font-size:12px;color:#686075;margin-top:3px}
+.era-btn::after{content:'';position:absolute;right:11px;top:14px;width:13px;height:13px;border:1px solid #c6c1d9;border-radius:50%}
+.era-btn:hover{border-color:var(--blue)}
+.era-btn.sel{background:#f0ecff;border-color:var(--blue);color:var(--blue2);box-shadow:inset 0 0 0 1px var(--blue)}
+.era-btn.sel::after{background:white;border:5px solid var(--blue);width:6px;height:6px}
+.era-btn.sel small{color:var(--blue2)}
+.hero-actions{display:grid;max-width:490px;grid-template-columns:1.15fr 1fr;gap:10px;margin-top:17px}
+.hero-actions button,.resume{border-radius:13px;padding:16px 9px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:750;font-size:15px;transition:transform .16s}
+.hero-cta{border:1px solid var(--blue);background:var(--blue);color:white;box-shadow:0 6px 15px #6749f42b}
+.hero-secondary{border:1px solid #dcd7e9;background:white}
+.hero-actions button:hover,.resume:hover{transform:translateY(-2px);box-shadow:0 5px 15px #6749f425}
+.challenge-banner,.resume{max-width:490px;border:1px solid #edcd7e;background:#fff8e6;border-radius:12px;padding:12px 15px;color:#784400}
+.resume{background:#241c40;color:#fff;width:100%;border:0;justify-content:space-between;font-size:14px;margin-bottom:18px}
+.resume small{color:#e1dcf9;font-weight:500;overflow-wrap:anywhere}
+.start-note{display:flex;gap:8px;align-items:center;font-size:12px;color:#736c86;margin:16px 0 0}
+.realnames-note{font-size:11px;text-align:center;margin:0 auto 15px;max-width:580px;color:#716b80}
+.help,.restart{border:0;background:none;display:flex;align-items:center;gap:7px;color:#514961;font-size:14px;font-weight:650;padding:9px}
+.help:hover,.restart:hover{color:var(--blue2)}
+.help svg,.restart svg,.hero-actions svg,.start-note svg,.profile-toggle svg{width:19px;height:19px}
+dialog{border:none;border-radius:20px;padding:26px;width:min(420px,91vw);color:var(--brand-ink);box-shadow:0 20px 90px #22154530}
+dialog h2{margin:0;font-size:23px;letter-spacing:-.035em}
+dialog p{line-height:1.65;color:#575168}
+dialog::backdrop{background:#1e19306b;backdrop-filter:blur(3px)}
+dialog form{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 .identity-screen{width:min(1040px,100%);margin:0 auto;padding:38px 0 60px}
 .identity-head{margin-bottom:24px}.identity-head span{color:var(--blue);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.identity-head h1{font-size:clamp(32px,4.5vw,50px);line-height:1.05;margin:6px 0 8px;letter-spacing:-.05em}.identity-head p{margin:0;color:var(--dim);font-size:14px}
 .identity-layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}
@@ -226,9 +275,27 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .setup-choice .si{font-size:20px;width:27px;flex:0 0 27px;text-align:center}.setup-choice b{display:block;font-size:13px}.setup-choice em{display:block;font-style:normal;color:var(--dim);font-size:11.5px;line-height:1.4;margin-top:2px}
 .identity-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
 .backbtn{background:#fff;border:1.5px solid var(--brand-ink);color:var(--brand-ink);border-radius:24px;padding:11px 24px;font-weight:800}
-.confirmbtn{background:var(--blue);border:0;color:#fff;border-radius:24px;padding:12px 26px;font-weight:900;font-size:14px;box-shadow:0 8px 18px rgba(22,184,106,.2)}
+.confirmbtn{background:var(--blue);border:0;color:#fff;border-radius:24px;padding:12px 26px;font-weight:900;font-size:14px;box-shadow:0 8px 18px rgba(108,77,255,.2)}
 .confirmbtn:hover{background:var(--blue2)}
-@media(max-width:820px){.startscreen{padding:30px 4px}.startinner{grid-template-columns:1fr;gap:34px}.hero-copy{text-align:center}.hero-brand{justify-content:center}.hero-sub{margin-left:auto;margin-right:auto}.hero-facts,.hero-actions,.era-options{justify-content:center}.challenge-banner{margin-left:auto;margin-right:auto}.career-teaser{width:min(430px,100%);margin:0 auto;transform:none}.identity-screen{padding-top:12px}.identity-layout{grid-template-columns:1fr}.identity-preview{position:static}.setup-list{grid-template-columns:1fr}.setup-choice{min-height:0}.identity-actions{position:sticky;bottom:8px;background:rgba(244,242,238,.94);padding:10px;border-radius:28px;z-index:3}.hero-title{font-size:clamp(40px,12vw,60px)}.rival-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:850px){
+.startinner{grid-template-columns:1fr;gap:8px;padding:20px 0 30px}
+.hero-copy{display:contents}
+.hero-art{grid-row:2;height:clamp(142px,28svh,264px);margin:0 auto;max-width:100%}
+.hero-art svg{height:100%;width:auto;max-width:100%}
+.hero-kicker{display:none}
+.hero-title{text-align:center;margin:0;font-size:clamp(43px,11vw,62px)}
+.hero-sub{text-align:center;margin:4px auto 10px;font-size:15px;max-width:430px}
+.era-picker,.hero-actions,.challenge-banner,.resume{width:100%;margin:5px auto;max-width:485px}
+.start-note{margin:3px auto;font-size:11px}
+.hero-actions button{font-size:14px;gap:6px;padding:14px 4px}
+.era-options{gap:6px}.era-btn{padding:10px}.era-btn small{font-size:10px}.era-btn::after{top:10px;right:8px}
+.realnames-note{font-size:10px}
+.identity-screen{padding-top:12px}.identity-preview .profile-hint,.identity-preview .preview-stats,.identity-preview .preview-cover{display:none}
+.identity-preview .preview-body{padding:13px 15px 13px 84px;position:relative}
+.identity-preview .identity-avatar{margin:0;width:54px;height:54px;position:absolute;left:15px;top:15px;font-size:17px}
+.identity-preview .preview-name{margin:0;font-size:16px}
+.identity-form{padding:15px}
+.setup-section+.setup-section{margin-top:16px;padding-top:16px}.identity-layout{grid-template-columns:1fr}.identity-preview{position:static}.setup-list{grid-template-columns:1fr}.setup-choice{min-height:0}.identity-actions{position:sticky;bottom:8px;background:rgba(244,242,238,.94);padding:10px;border-radius:28px;z-index:3}.rival-grid{grid-template-columns:repeat(3,1fr)}}
 
 /* ═══ TARJETA FINAL ═══ */
 .cvfinal{grid-column:1/-1;max-width:520px;margin:0 auto;width:100%}
@@ -256,16 +323,38 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .cvgrid span{color:var(--dim)}
 .cvgrid b{font-weight:700}
 .hitolist{border-top:1px solid var(--line);margin-top:10px;padding-top:9px;font-size:12px;color:var(--dim);line-height:1.6}
-.sharebox{text-align:center;margin-top:10px}
-.shareactions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.shareactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.shareactions .btn{font-size:13px;border-radius:10px;padding:12px 4px}
+.bestmove{font-size:13px;color:var(--dim);margin:14px 0;padding-top:12px;border-top:1px solid var(--line)}
+.bestmove b{color:var(--blue2)}
+#modal p{overflow-wrap:anywhere}
+.cvfinal .pwho,.final-rival,.preview-name{overflow-wrap:anywhere}
+@media(min-width:960px){
+  .cvfinal{max-width:1070px!important}
+  .cvfinal>.legadopost{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start;padding:22px}
+  .cvfinal>.legadopost>*{grid-column:1}
+  .cvfinal>.legadopost>.last-edition{grid-area:1/2/8/3}
+  .cvfinal>.legadopost>.final-rivals{grid-column:2;grid-row:8}
+  .cvfinal>.legadopost>.result-more{grid-column:1/-1}
+}
+@media(max-width:850px){.cvfinal #recap{margin-bottom:12px}.cvgrid{grid-template-columns:1fr}}
 .final-trophies{border-top:1px solid var(--line);margin-top:12px;padding-top:11px}.final-trophies h3,.final-rivals h3{font-size:12px;margin:0 0 8px}.final-trophy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.final-trophy{background:#F8F6FC;border:1px solid var(--line);border-radius:9px;padding:7px;text-align:center}.final-trophy em{display:block;font-style:normal;font-size:20px}.final-trophy b{display:block;font-size:8.5px;line-height:1.2;margin-top:2px}.final-trophy.locked{opacity:.28;filter:grayscale(1)}.final-rivals{border-top:1px solid var(--line);margin-top:12px;padding-top:11px}.final-rival{display:grid;grid-template-columns:28px 1fr auto;gap:7px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.final-rival:first-of-type{border-top:0}.final-rival span{font-size:10px;color:var(--dim)}.final-rival b{font-size:11px}.weekly-result{margin:10px 0;background:#1E1930;color:#fff;border-radius:9px;padding:10px;text-align:center;font-size:11px}.weekly-result b{color:#FFCF66}
 /* cabecera de marca */
 .topbar{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .topbar .in{max-width:1180px;margin:0 auto;padding:7px 16px;display:flex;align-items:center;gap:9px}
 .brand-lockup{display:inline-flex;align-items:center;gap:9px;color:var(--brand-ink);font-weight:900;letter-spacing:-.045em;line-height:.9}.brand-lockup .wordmark{font-size:18px;white-space:nowrap}.brand-lockup .wordmark b{color:var(--blue)}.brand-lockup.hero-lockup .wordmark{font-size:27px}.ladder-mark{position:relative;display:inline-block;width:35px;height:33px;flex:0 0 35px}.ladder-mark i{position:absolute;display:block;width:17px;height:5px;border-radius:2px;background:var(--blue);transform:skewX(-12deg)}.ladder-mark i:nth-child(1){left:0;bottom:1px}.ladder-mark i:nth-child(2){left:7px;bottom:10px}.ladder-mark i:nth-child(3){left:14px;bottom:19px}.ladder-mark i:nth-child(4){width:8px;height:8px;left:27px;bottom:25px;border-radius:50%;background:var(--amber);transform:none}.brand-tagline{display:block;color:var(--dim2);font-size:8px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-top:4px}
-.topbar .tg{margin-left:auto;font-size:11px;color:var(--dim2);font-style:italic;text-align:right}
-@media(max-width:560px){.topbar .tg{display:none}.brand-lockup .wordmark{font-size:16px}}
-
+.topbar .in{padding:12px 24px;justify-content:space-between}
+.onboarding .topbar{background:none;border:0;position:relative}
+.onboarding .topbar .in{padding:27px 24px 12px}
+.onboarding .brand-lockup .wordmark{font-size:23px}
+#nav{display:flex;align-items:center;gap:12px}
+@media(max-width:850px){
+  .topbar .in,.onboarding .topbar .in{padding:12px 16px}
+  .onboarding .brand-lockup .wordmark,.brand-lockup .wordmark{font-size:17px}
+  .help,.restart{font-size:12px;padding:6px 0}
+  .restart span{display:none}
+  .ladder-mark{zoom:.84}
+}
 /* insignias */
 .badges{border-top:1px solid var(--line);margin-top:11px;padding-top:10px}
 .badges .xh{font-size:12px;font-weight:800;margin-bottom:7px}
@@ -276,10 +365,6 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .bdg small{font-weight:600;color:var(--dim2);font-size:10px}
 .bdg.green{background:#FFF8E8;border-color:#F1D48A;color:#7A4A00}
 
-/* posts plegados: "…ver más" */
-.ptxt.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:2px}
-.vermas{display:inline-block;color:var(--dim2);font-size:12px;font-weight:600;cursor:pointer;margin-bottom:6px}
-.vermas:hover{color:var(--blue);text-decoration:underline}
 .translatebtn{display:block;background:none;border:0;color:var(--blue2);font-size:11.5px;font-weight:750;padding:3px 0 7px;text-align:left}
 .translatebtn:hover{text-decoration:underline}
 
@@ -307,16 +392,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <body>
 <div class="topbar"><div class="in">
   <span class="brand-lockup" aria-label="THE LADDER"><span class="ladder-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="wordmark">THE <b>LADDER</b></span></span>
-  <span class="tg">Sube. Decide. Sobrevive.</span>
+  <div id="nav"></div>
 </div></div>
+<dialog id="modal"></dialog>
 <div class="wrap" id="wrap">
-  <div class="leftcol">
-    <div class="rail" id="rail"></div>
+  <div class="rail" id="rail"></div>
+  <div class="decision-col">
     <div id="controls"></div>
+    <div id="standings"></div>
   </div>
-  <div class="feedcol" id="feedcol">
+  <div class="news-col">
+    <div id="recap" aria-live="polite"></div>
+    <div id="feed"></div>
     <div id="careerlog"></div>
-    <div id="feed" style="display:contents"></div>
   </div>
 </div>
 
@@ -325,7 +413,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 const GAME_TURNS=24,TURN_YEARS=2;
 const START_PARAMS=new URLSearchParams(location.search);
 const IS_CHALLENGE=START_PARAMS.has('seed');
-const TARGET_SCORE=Math.max(0,Number.parseInt(START_PARAMS.get('beat')||'0',10)||0);
+let TARGET_SCORE=Math.max(0,Number.parseInt(START_PARAMS.get('beat')||'0',10)||0);
 let GAME_MODE=START_PARAMS.get('mode')==='weekly'?'weekly':IS_CHALLENGE?'challenge':'free';
 function isoWeekStamp(date=new Date()){
   const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
@@ -360,7 +448,7 @@ const LEVELS=[
  {t:'Becario/a',lvl:'L1',xp:0},{t:'Junior',lvl:'L2',xp:14},{t:'Mid-level',lvl:'L3',xp:34},
  {t:'Senior',lvl:'L4',xp:62},{t:'Staff',lvl:'L5',xp:100},{t:'Principal',lvl:'L6',xp:145},
  {t:'Distinguished',lvl:'L7',xp:195},{t:'Head of AI',lvl:'L8',xp:250},
- {t:'VP of AI',lvl:'L9',xp:310},{t:'Chief AI Officer',lvl:'L10',xp:380}];
+ {t:'VP of AI',lvl:'L9',xp:292},{t:'Chief AI Officer',lvl:'L10',xp:348}];
 const MGMT_LEVELS=['','','','Engineering Manager','Senior EM','Director','Senior Director','Head of AI','VP of AI','Chief AI Officer'];
 const TRACKS=[
  {id:'res',ic:'🔬',n:'Investigación',d:'Papers, citas, h-index. La vía académico-industrial.'},
@@ -375,9 +463,9 @@ const ERAS=[
  {id:'2020',n:'2020',label:'Todo remoto',d:'Videollamadas, rondas enormes y oficinas vacías.',trend:'El trabajo remoto deja de ser un beneficio y se convierte en infraestructura.'},
  {id:'2026',n:'2026',label:'Era de agentes',d:'IA generativa, creators y carreras sin manual.',trend:'Los agentes de IA redibujan equipos y puestos antes de que RRHH actualice las ofertas.'}];
 const FORMACION=[
- {n:'IE University + prácticas',kind:'Universidad privada',ic:'🏛️',d:'Más contactos y prestigio; también más presión por destacar.',tec:24,red:18,rep:9,followers:180},
- {n:'UPM + beca',kind:'Universidad pública',ic:'🎓',d:'Formación técnica sólida, una red más pequeña y menos necesidad de venderte.',tec:22,red:11,rep:5,followers:120},
- {n:'Ironhack AI Bootcamp',kind:'Bootcamp intensivo',ic:'🛠️',d:'Aprendes construyendo y sales antes al mercado, con menos credenciales académicas.',tec:28,red:8,rep:3,followers:150}];
+ {n:'IE University + prácticas',kind:'Universidad privada',ic:'🏛️',d:'Prácticas y contactos desde el inicio. La doble jornada te quita energía.',tec:24,red:18,rep:9,followers:180},
+ {n:'UPM + beca',kind:'Universidad pública',ic:'🎓',d:'La mejor base técnica. La beca te deja tiempo para estudiar, pero conoces a menos gente.',tec:30,red:11,rep:5,followers:120},
+ {n:'Ironhack AI Bootcamp',kind:'Bootcamp intensivo',ic:'🛠️',d:'Sumas experiencia desde el primer proyecto. Menos prestigio y una red pequeña.',tec:28,red:8,rep:3,followers:150}];
 const TRAINING={id:'training',n:'En formación',sector:'Formación',tier:0,minTec:0,minRep:0,base:0,eq:0,type:'academia'};
 const EMPLEADORES=[
  {id:'consulting',n:'Accenture',sector:'Consultoría tecnológica y de IA',tier:1,minTec:0,minRep:0,base:26,eq:0,type:'corp',since:1989},
@@ -404,7 +492,7 @@ const MANAGERS=[
 
 /* autores de posts */
 const AUTHORS={
- me:()=>({n:G.name,h:levelName()+' · '+G.track.n+' en '+G.club.n,ini:G.ini,col:'linear-gradient(135deg,#7D63FF,#4326C7)'}),
+ me:()=>({n:G.name,h:G.club.tier?levelName()+' · '+G.track.n+' en '+G.club.n:G.track.n+' · En formación',ini:G.ini,col:'linear-gradient(135deg,#7D63FF,#4326C7)'}),
  news:{n:'IA News Diario',h:'Medio · 412.030 seguidores',ini:'IA',col:'linear-gradient(135deg,#1B1F23,#444)',sq:1},
  rec:{n:'Recruiter de talento tech',h:'Talent Partner · "¡Oportunidad única!"',ini:'RC',col:'linear-gradient(135deg,#B7770D,#8A5A0A)'},
  hr:{n:'People & Culture',h:'RRHH · Tu empresa',ini:'PC',col:'linear-gradient(135deg,#7A3FD1,#5A2BA0)',sq:1},
@@ -427,7 +515,7 @@ const G={name:'',ini:'',track:null,age:18,year:2026,turns:0,
   manager:null,side:null,otw:false,followers:90,peakFollowers:90,
   papers:0,products:0,citas:0,hindex:0,stars:0,talks:0,
   hitos:[],clubs:[],history:[],burnouts:0,layoffs:0,scandals:0,exits:0,twists:0,
-  pendingEvent:null,routes:null,lastCycle:null,lastRoute:null,seasons:[],cycleStart:null,cycleEvent:'',collectingCycle:false,cycleNotes:[],retired:false,used:{},
+  pendingEvent:null,routes:null,lastCycle:null,lastRoute:null,seasons:[],cycleStart:null,collectingCycle:false,cycleNotes:[],retired:false,used:{},
   rivals:[],marketHeadline:'',marketHistory:[]};
 
 /* experiencia estilo LinkedIn */
@@ -485,22 +573,35 @@ const RIVAL_PROFILES=[
  {n:'Diego Salas',ini:'DS',style:'Ambicioso',pace:1.16,col:'#B7770D'},
  {n:'Nuria Vega',ini:'NV',style:'Consistente',pace:.98,col:'#FF8A3D'}
 ];
+function playerScore(){
+  const sideBonus=G.side?Math.min(15,G.side.subs/600):0;
+  return Math.round(G.tec*.8+G.rep*1.05+G.red*.45+G.levelIdx*16+G.exits*35+G.talks*2
+    +Math.min(32,G.maxComp/12)+Math.min(30,G.vested/40)+Math.min(35,Math.log10(G.followers+1)*8)+sideBonus-G.scandals*28-G.burnouts*10);
+}
+function cohortTable(){
+  const me={n:G.name,ini:G.ini,col:'#6646ef',club:G.club.n,score:playerScore(),me:true,level:G.levelIdx};
+  return [me,...G.rivals].sort((a,b)=>b.score-a.score);
+}
 function initRivals(){
-  G.rivals=RIVAL_PROFILES.map((r,i)=>({...r,level:0,ovr:36+i*2,followers:80+i*45,club:'En formación',energy:96,score:0}));
+  G.rivals=RIVAL_PROFILES.map(r=>({...r,level:0,followers:90,club:'En formación',energy:96,score:playerScore()}));
 }
 function advanceRivals(){
+  // Cada rival tiene su propia secuencia para que tus elecciones no cambien sus resultados.
   const available=availableEmployers(),maxTier=Math.min(4,1+Math.floor(G.turns/5));
   G.rivals.forEach((r,i)=>{
-    const fast=r.pace+(rand()*.24-.09);
-    r.ovr=Math.round(clamp(r.ovr+fast*2.2,35,97));
-    r.level=Math.min(9,Math.max(r.level,Math.floor((G.turns*fast+i*.55)/3)));
-    r.followers=Math.round(r.followers*(1.07+rand()*.08)+(i===1?45:18));
-    r.energy=clamp(r.energy-(i===1?rnd(2,5):rnd(1,3))+(i===2?2:0),12,100);
-    if(G.turns===1||G.turns%3===0||r.club==='En formación'){
-      const pool=available.filter(e=>e.tier<=maxTier&&e.n!==r.club);
-      if(pool.length)r.club=pick(pool).n;
+    const seed=hashText([RUN_SEED,G.turns,i].join('/'));
+    const draw=(seed%1000)/1000;
+    const jump=draw<.16, setback=draw>.86;
+    const effort=i===1?6:i===0?4:3;
+    const rest=r.energy<22;
+    r.energy=clamp(r.energy+(rest?36:-effort)-(setback?6:0),0,100);
+    const pace=rest?5:setback?3:jump?24:12;
+    r.score+=Math.round((G.turns===1?20:pace)*r.pace);
+    r.level=Math.min(9,Math.floor(r.score/43));
+    if(G.turns===2||G.turns>2&&(jump||G.turns%5===0)){
+      const pool=available.filter(e=>e.tier===maxTier&&e.n!==r.club);
+      if(pool.length)r.club=pool[(seed>>>12)%pool.length].n;
     }
-    r.score=Math.round(r.ovr*1.05+r.level*12+Math.log10(r.followers+1)*7+(r.energy>55?8:0));
   });
 }
 function marketPulse(){
@@ -510,7 +611,7 @@ function marketPulse(){
     ()=>`${a.n} acelera contrataciones y vuelve a llenar el feed de “nuevos comienzos”.`,
     ()=>`${a.n} reorganiza su división de IA. Nadie sabe qué significa para su organigrama, incluido el organigrama.`,
     ()=>`${a.n} congela algunas vacantes mientras asegura que el talento sigue siendo su prioridad.`,
-    ()=>`${r.n} cambia a ${a.n} y lo anuncia con una foto de una libreta que nunca utilizará.`,
+    ()=>`${r.n} comparte su experiencia en ${r.club} con una foto de una libreta que nunca utilizará.`,
     ()=>`${a.n} presenta una nueva estrategia: menos proyectos, más “foco” y exactamente las mismas reuniones.`
   ];
   G.marketHeadline=pick(templates)();G.marketHistory.push({year:G.year,text:G.marketHeadline});
@@ -521,44 +622,75 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const roll=p=>rand()*100<p;
 const pick=a=>a[Math.floor(rand()*a.length)];
 const rnd=(a,b)=>a+Math.floor(rand()*(b-a+1));
-const oddsLine=(p,win)=>`\n\n<b>Tenías un ${Math.round(p)}%.</b> ${win?'El algoritmo te sonrió.':'El porcentaje no era una promesa.'}`;
+function resolveChance(p){
+  const win=roll(p);
+  Object.assign(G.lastRoute,{chance:Math.round(p),win});
+  return win;
+}
 const level=()=>{let i=0;LEVELS.forEach((l,x)=>{if(G.xp>=l.xp)i=x;});G.levelIdx=i;return LEVELS[i];};
 const levelName=()=>G.mgmt&&G.levelIdx>=3?MGMT_LEVELS[G.levelIdx]:LEVELS[G.levelIdx].t;
 const comp=()=>G.salary+Math.round(G.equity);
 const fmtK=v=>v>=1000?(v/1000).toFixed(1)+'k':v;
 const careerRating=()=>Math.round(clamp(G.tec*.55+G.rep*.25+G.red*.2,0,99));
-const fameLabel=()=>G.followers<1000?'DESCONOCIDO':G.followers<10000?'EN ASCENSO':G.followers<50000?'CONOCIDO':'TOP VOICE';
 const escapeHtml=value=>String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const concise=(html,max=180)=>{
   const clean=String(html||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
   return clean.length>max?clean.slice(0,max-1).trimEnd()+'…':clean;
 };
 
-function buildCycleSummary(from,to){
-  const own=G.cycleNotes.filter(n=>n.own),notable=G.cycleNotes.find(n=>!n.own&&n.tag);
-  const result=concise((own[0]||G.cycleNotes[0]||{}).text||'El ciclo avanzó sin un gran titular.');
-  const progress=own.length>1?concise(own[own.length-1].text):'';
-  const route=G.lastRoute?.t||'seguir construyendo mi carrera',kind=G.lastRoute?.kind||'etapa profesional';
-  const opener=pick(['Encantado de compartir un nuevo capítulo profesional 🚀','Hoy cierro un ciclo que me ha sacado de mi zona de confort ✨','Después de dos años intensos, toca hacer balance 🙌']);
-  const spin=(own[0]||{}).tagCls==='r'
-    ?'El resultado no fue el que imaginaba, pero cada obstáculo es una oportunidad para recalibrar, aprender y volver con más foco.'
-    :'El resultado confirma que apostar por el crecimiento, el impacto y el aprendizaje continuo siempre abre nuevas puertas.';
-  const linkedin=[`<b>${opener}</b>`,`En ${from}–${to} decidí apostar por <b>${route}</b>. No fue una decisión fácil, pero las mejores trayectorias rara vez son lineales.`,`${spin} ${result}`];
-  if(progress&&progress!==result)linkedin.push(`También me llevo este aprendizaje: ${progress}`);
-  if(notable)linkedin.push(`El ecosistema tampoco se detuvo: ${concise(notable.text,125)}`);
-  linkedin.push('Gracias a todas las personas que han formado parte del camino. Seguimos. 🪜\n\n#CareerGrowth #InteligenciaArtificial #AprendizajeContinuo #TheLadder');
-  const normal=[`<b>Lo que pasó de verdad (${from}–${to}):</b>`,`Elegí <b>${route}</b>.`,`Resultado: ${result}`];
-  if(progress&&progress!==result)normal.push(`Además: ${progress}`);
-  if(notable)normal.push(`También ocurrió: ${concise(notable.text,125)}`);
-  return {post:linkedin.join('\n\n'),normal:normal.join('\n\n'),
-    log:`${kind} · ${route} · ${result}`,
-    tagCls:(own[0]||{}).tagCls||'g'};
+function buildCycleSummary(){
+  const route=G.lastRoute,start=G.cycleStart;
+  const club=G.club.n;
+  const win=route.win;
+  const twist=G.cycleNotes.find(n=>n.tag==='GIRO DE GUION');
+  const more=G.cycleNotes.filter(n=>['REORG','PREMIO','DESTACADO','BAJA POR AGOTAMIENTO'].includes(n.tag));
+  const outcomes={
+    formation:['Empiezas en '+FORMACION[C.form].n,[
+      'Una red de contactos increíble y una agenda que ya pide vacaciones. Gracias, '+FORMACION[C.form].n+'.',
+      'Hoy celebro mi beca en la UPM y dos años de aprendizaje continuo. Mi mayor reto ha sido aprobar Cálculo.',
+      'Del aula al primer prototipo en Ironhack. Aprender haciendo también incluye romper la demo.'
+    ][C.form]],
+    jump:win?['Fichas por '+club,'¡Feliz de anunciar que me incorporo a <b>'+club+'</b>! Gracias a quienes confiaron en mí desde la primera de las siete entrevistas.']:
+      ['No te han elegido','Tras un proceso muy enriquecedor con <b>'+route.target+'</b>, he decidido seguir explorando oportunidades. Ellos tomaron la decisión un poco antes.'],
+    stableJob:['Primer contrato en '+club,'¡Arranca mi aventura en <b>'+club+'</b>! Ya tengo portátil, mentor y cuatro reuniones que podrían haber sido un correo.'],
+    founder:['Vives de tu proyecto','Hoy doy el salto al emprendimiento con <b>'+club+'</b>. Mi primer cliente ha pagado la factura. Nunca había celebrado tanto una transferencia.'],
+    stay:win?['Consigues un 10% más','Dos años generando impacto en <b>'+club+'</b> y por fin hemos alineado expectativas. Las mías y las de mi cuenta bancaria.']:
+      ['La subida tendrá que esperar','Sigo apostando por mi desarrollo en <b>'+club+'</b>. Nos hemos comprometido a retomar la conversación salarial cuando haya presupuesto.'],
+    build:[(G.side?.n||'Tu proyecto')+' gana público','Lo que empezó un domingo ya suma <b>'+fmtK(G.side?.subs||0)+' '+(G.side?.unit||'')+'</b>. Gracias a quienes creísteis en '+G.side?.n+' desde la versión que se caía al iniciar.'],
+    specialize:['Lanzas '+G.side?.n,'Después de muchas noches construyendo en público, hoy sale <b>'+G.side?.n+'</b>. Agradezco todo el feedback, incluido el de mi madre.'],
+    recover:['Recuperas energía','He redefinido mis prioridades para apostar por un ritmo sostenible. He descubierto una herramienta de productividad increíble. Se llama cerrar el portátil.'],
+    mentor:['Tu red crece','De todas las métricas de impacto, hoy me quedo con ver a mi equipo crecer. Mi relevo ya presenta mejor que yo.'],
+    event:[route.kind+' · '+route.result,'Estos dos años me han enseñado mucho sobre liderazgo y resiliencia. Mi decisión fue <b>«'+route.t+'»</b>. '+route.outcome]
+  };
+  const [title,spin]=outcomes[route.id];
+  const changed=G.levelIdx>start.level;
+  const promotion=changed?'Ascenso a '+levelName()+' ('+LEVELS[G.levelIdx].lvl+').':'';
+  const production=G.cycleNotes.find(n=>n.production);
+  const progress=G.club.tier&&production?concise(production.text.split('\n')[0],175):'';
+  const extra=[...more,twist].filter(Boolean).map(n=>n.text);
+  const post=[spin,promotion?'<b>'+promotion+'</b> Gracias al equipo por hacerlo posible.':progress,...extra,
+    pick(['#AprendizajeContinuo #TheLadder','#NuevosRetos #TheLadder','#CrecimientoProfesional #TheLadder'])].filter(Boolean).join('\n\n');
+  const facts={
+    formation:FORMACION[C.form].d,
+    jump:win?'Me contrataron en '+club+'.':'Rechazaron mi candidatura en '+route.target+'. Sigo en '+(G.club.tier?club:'formación')+'.',
+    stableJob:'Firmé con '+club+' por '+G.club.base+'k€.',
+    founder:'Convertí '+club+' en mi trabajo.',
+    stay:win?'Conseguí un aumento del 10%.':'No conseguí el aumento que pedí.',
+    specialize:'Creé '+G.side?.n+' en mi tiempo libre.',
+    build:G.side?.n+' alcanzó '+fmtK(G.side?.subs||0)+' '+G.side?.unit+'.',
+    mentor:'Formé a mi relevo y di una charla.',
+    recover:'Reduje la jornada y renuncié a la revisión salarial.',
+    event:route.outcome
+  };
+  const details=G.club.tier?'Sueldo al cierre del ciclo: '+G.salary+'k€.' : '';
+  const normal=[route.title,'<b>'+route.t+'</b>',facts[route.id],promotion,details,...extra].filter(Boolean).join('\n');
+  return {title,post,normal,log:facts[route.id],tagCls:win===false?'r':'g',twist:twist?.text};
 }
 
 /* ═════════ POSTS ═════════ */
-function post({author,tag,tagCls,text,big,mute,summary,summaryDelta=0,normalText}){
+function post({author,tag,tagCls,text,big,mute,summary,summaryDelta=0,normalText,production=false}){
   const a=typeof author==='function'?author():author;
-  const own=a.n===G.name;
+  const own=author===AUTHORS.me;
   const audience=Math.round(Math.sqrt(G.followers||0)*rnd(1,4));
   const reacts=mute?rnd(1,6):rnd(4,30)+Math.round(G.rep*rnd(2,14))+audience;
   const comments=mute?rnd(0,1):rnd(0,Math.max(2,Math.round(reacts/9)));
@@ -573,12 +705,12 @@ function post({author,tag,tagCls,text,big,mute,summary,summaryDelta=0,normalText
     G.peakFollowers=Math.max(G.peakFollowers,G.followers);
   }
   if(G.collectingCycle&&!summary){
-    G.cycleNotes.push({own,tag,tagCls,text,author:a.n});
+    G.cycleNotes.push({own,tag,tagCls,text,author:a.n,production});
     return;
   }
   // comentarios visibles solo en posts propios con tirón
   let cmHtml='';
-  if(a.n===G.name&&!mute&&roll(45)){
+  if(own&&!mute&&roll(45)){
     const cms=[];
     // los haters llegan con la fama; si no, un aplauso
     if(G.rep>35&&roll(clamp(G.rep-15,10,55)))cms.push({t:pick(HATER_COMMENTS),h:true});
@@ -589,42 +721,32 @@ function post({author,tag,tagCls,text,big,mute,summary,summaryDelta=0,normalText
         <div class="cav" style="background:${cc[1]}">${cc[0]}</div>
         <div class="bub"><b>${c.h?'Usuario con opiniones':'Alguien de tu red'}</b>${c.t}</div></div>`;}).join('')}</div>`;
   }
-  const d=document.createElement('div'),canClamp=Math.max(text.length,normalText?.length||0)>150;
+  const d=document.createElement('div');
   d.className='post'+(big?' legadopost':'');
   d.innerHTML=`
     <div class="phd2">
-      <div class="pav ${a.sq?'sq':''} ${a.n===G.name&&G.otw?'otw':''}" style="background:${a.col}">${a.ini}</div>
+      <div class="pav ${a.sq?'sq':''} ${own&&G.otw?'otw':''}" style="background:${a.col}">${escapeHtml(a.ini)}</div>
       <div class="pwho">
-        <div class="n">${a.n} <small>· ${a===AUTHORS.news||a===AUTHORS.sys?'Siguiendo':'1.º'}</small></div>
+        <div class="n">${escapeHtml(a.n)} <small>· ${a===AUTHORS.news||a===AUTHORS.sys?'Siguiendo':'1.º'}</small></div>
         <div class="h">${a.h}</div>
         <div class="t">${G.year} · 🌐</div>
       </div>
     </div>
-    ${tag?`<div style="margin-top:8px"><span class="ptag ${tagCls||'b'}">${tag}</span></div>`:''}
-    <div class="ptxt${text.length>150?' clamp':''}">${text}</div>
-    ${canClamp?`<span class="vermas"${text.length>150?'':' style="display:none"'}>…ver más</span>`:''}
-    ${normalText?'<button class="translatebtn" type="button">Traducir a lenguaje normal</button>':''}
+    <div class="ptxt">${text}</div>
+    ${normalText?'<button class="translatebtn" type="button" aria-pressed="false">Traducir a lenguaje normal</button>':''}
     <div class="preact">
       <span><span class="ic">👍💡❤️</span> ${fmtK(reacts)}</span>
       <span>${comments} comentarios · ${rnd(0,Math.round(comments/2)+1)} compartidos${followerDelta?` · <span class="fdelta ${followerDelta<0?'down':''}">${followerDelta>0?'+':'−'}${fmtK(Math.abs(followerDelta))} seguidores${viral?' 🚀':''}</span>`:''}</span>
     </div>
     ${cmHtml}`;
-  d.addEventListener('click',e=>{
-    if(e.target.classList.contains('translatebtn')){
-      const tx=d.querySelector('.ptxt'),more=d.querySelector('.vermas'),showNormal=e.target.textContent.includes('normal'),next=showNormal?normalText:text;
-      tx.innerHTML=next;tx.classList.toggle('clamp',next.length>150);
-      if(more){more.style.display=next.length>150?'inline-block':'none';more.textContent='…ver más';}
-      e.target.textContent=showNormal?'Volver a lenguaje LinkedIn':'Traducir a lenguaje normal';return;
-    }
-    if(d.classList.contains('past')&&!e.target.classList.contains('vermas')){d.classList.toggle('expanded');return;}
-    if(e.target.classList.contains('vermas')){
-      const tx=d.querySelector('.ptxt');
-      const open=tx.classList.toggle('clamp');
-      e.target.textContent=open?'…ver más':'ver menos';
-    }
-  });
-  const feed=document.getElementById('feed');feed.prepend(d);
-  [...feed.children].forEach((p,i)=>{p.classList.toggle('past',i>0);if(i>4)p.remove();});
+  const translate=d.querySelector('.translatebtn');
+  if(translate)translate.onclick=()=>{
+    const showNormal=translate.getAttribute('aria-pressed')==='false';
+    d.querySelector('.ptxt').innerHTML=showNormal?normalText:text;
+    translate.setAttribute('aria-pressed',String(showNormal));
+    translate.textContent=showNormal?'Volver a lenguaje LinkedIn':'Traducir a lenguaje normal';
+  };
+  document.getElementById('feed').replaceChildren(d);
 }
 
 /* ═════════ RUIDO NEGATIVO DEL FEED ═════════ */
@@ -651,7 +773,7 @@ function ambientPost(){
     post({author:AUTHORS.sys,tag:'RECUERDOS',tagCls:'p',text:'Hace '+rnd(3,6)+' años publicaste: «'+pick(['El metaverso va a cambiar el trabajo para siempre. El que no lo vea, que se aparte.','Los LLM son un juguete. La ingeniería seria es otra cosa.','Nunca me iré de '+G.clubs[0]+'. Aquí he encontrado mi tribu. ❤️','Web3 + IA es la combinación definitiva. Apuntad este post.'])+'»\n\n¿Quieres volver a compartirlo? (Por favor, no.)'});});
   // aniversario que nadie celebra
   if(G.red<40&&roll(35))pool.push(()=>{
-    post({author:AUTHORS.sys,tag:'ANIVERSARIO',tagCls:'b',mute:true,text:'🎉 ¡Felicita a '+G.name+' por su aniversario en '+G.club.n+'!\n\n(3 personas han reaccionado. Una es tu madre. Otra eres tú desde el móvil del trabajo.)'});
+    post({author:AUTHORS.sys,tag:'ANIVERSARIO',tagCls:'b',mute:true,text:'🎉 ¡Felicita a '+escapeHtml(G.name)+' por su aniversario en '+G.club.n+'!\n\n(3 personas han reaccionado. Una es tu madre. Otra eres tú desde el móvil del trabajo.)'});
     G.energy=clamp(G.energy-1,0,100);});
   // ghosting de recruiter
   if(G.age>25&&roll(35))pool.push(()=>{
@@ -672,6 +794,7 @@ let C={
 };
 
 function startCareer(){
+  choices=[];C.form=null;navigation(true);
   rngState=RUN_SEED;
   document.body.classList.remove('onboarding');
   document.getElementById('wrap').classList.remove('creating');
@@ -684,7 +807,7 @@ function startCareer(){
   G.salary=0;G.equity=0;G.vested=0;G.maxComp=0;G.manager=null;G.side=null;G.otw=false;
   G.papers=0;G.products=0;G.citas=0;G.hindex=0;G.stars=0;G.talks=0;G.hitos=[];G.history=[];
   G.burnouts=0;G.layoffs=0;G.scandals=0;G.exits=0;G.twists=0;G.pendingEvent=null;G.routes=null;
-  G.lastCycle=null;G.lastRoute=null;G.seasons=[];G.cycleStart=null;G.cycleEvent='';G.collectingCycle=false;G.cycleNotes=[];G.retired=false;G.used={};
+  G.lastCycle=null;G.lastRoute=null;G.seasons=[];G.cycleStart=null;G.collectingCycle=false;G.cycleNotes=[];G.retired=false;G.used={};
   G.marketHeadline=eraInfo().trend;G.marketHistory=[];initRivals();
   document.getElementById('feed').innerHTML='';xpStart(TRAINING.n);
   post({author:AUTHORS.me,tag:'18 AÑOS',tagCls:'b',
@@ -693,6 +816,7 @@ function startCareer(){
 }
 
 function clearForCreation(){
+  window.scrollTo(0,0);
   document.body.classList.add('onboarding');
   document.getElementById('wrap').classList.add('creating');
   document.getElementById('rail').innerHTML='';
@@ -700,42 +824,172 @@ function clearForCreation(){
   document.getElementById('careerlog').innerHTML='';
 }
 
+const icons={
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12 12 14m0 3v.1"/>',
+  arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-8 7h1m3 0h1m3 0h1m-9 3h1m3 0h1"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  home:'<path d="M2 11l10-8 10 8M5 9v12h5v-7h4v7h5V9"/>',
+  down:'<path d="M6 9l6 6 6-6"/>'
+};
+const icon=k=>'<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>';
+function dialog(title,content,confirm='',action){
+  const box=document.getElementById('modal');
+  box.innerHTML='<h2 id="modalTitle">'+title+'</h2>'+content+
+    '<form method="dialog"><button class="btn sec">'+(confirm?'Volver':'Entendido')+'</button>'+
+    (confirm?'<button class="btn" value="yes">'+confirm+'</button>':'')+'</form>';
+  box.setAttribute('aria-labelledby','modalTitle');
+  box.returnValue='';
+  box.onclose=()=>{if(box.returnValue==='yes')action()};
+  box.showModal();
+}
+function navigation(playing=false){
+  const nav=document.getElementById('nav');
+  nav.innerHTML=(playing?'<button class="restart" aria-label="Volver al inicio">'+icon('home')+'<span>Inicio</span></button>':'')+
+    '<button class="help">'+icon('help')+'Cómo jugar</button>';
+  nav.querySelector('.help').onclick=()=>dialog('Cómo jugar',
+    '<p><b>De los 18 a los 66 años.</b> Elige dónde formarte y toma una decisión cada dos años. A veces recibirás un dilema en vez de ofertas.</p>'+
+    '<p><b>Lee la letra pequeña.</b> El sueldo, el equipo y tu energía importan. Las probabilidades se revelan después de elegir. Si te quedas sin energía, pierdes impulso y necesitas recuperarte.</p>'+
+    '<p><b>Supera a tu promoción.</b> Suma puntos con tus ascensos, reputación, técnica, contactos y seguidores. Abre tu perfil para ver los logros.</p>'+
+    '<p>Cada etapa genera un post ficticio. Pulsa <b>Traducir a lenguaje normal</b> para leer lo que pasó de verdad. Al final puedes retar a tus amigos.</p>');
+  if(playing)nav.querySelector('.restart').onclick=()=>dialog('¿Volver al inicio?',
+    '<p>'+(savedGame()?'Puedes continuar desde este ciclo en este navegador.':'Esta partida no se ha podido guardar. Si sales, perderás el progreso.')+'</p>',
+    'Ir al inicio',()=>location.assign(location.href.split(/[?#]/)[0]));
+}
+const SAVE_KEY='the-ladder-run-v1';
+let choices=[],restoring=false;
+function savedGame(){
+  try{
+    const s=JSON.parse(localStorage.getItem(SAVE_KEY));
+    if(s&&Number.isInteger(s.seed)&&['weekly','free','challenge'].includes(s.mode)&&
+      typeof s.name==='string'&&TRACKS.some(t=>t.id===s.track)&&ERAS.some(e=>e.id===s.era)&&
+      CAREER_STYLES.some(t=>t.id===s.style)&&Array.isArray(s.choices)&&s.choices.length<GAME_TURNS&&
+      s.choices.every(i=>Number.isInteger(i)&&i>=0&&i<4))return s;
+  }catch{}
+  return null;
+}
+function saveGame(){
+  if(restoring)return;
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify({name:C.name,track:C.track,style:C.style,era:C.era,
+      seed:RUN_SEED,mode:GAME_MODE,target:TARGET_SCORE,choices}));
+  }catch{}
+}
+function resumeGame(s){
+  Object.assign(C,{name:s.name.slice(0,18),track:s.track,style:s.style,era:s.era});
+  GAME_MODE=s.mode;RUN_SEED=s.seed;TARGET_SCORE=Number(s.target)||0;
+  restoring=true;
+  try{
+    startCareer();
+    for(const i of s.choices){
+      if(G.pendingEvent?.o[i])resolveEvent(G.pendingEvent.o[i]);
+      else if(G.routes?.[i])chooseProject(i);
+      else break;
+    }
+  }finally{restoring=false}
+  renderAll();
+}
 function creation(){
   const previousName=document.getElementById('nm');if(previousName)C.name=previousName.value;
   clearForCreation();
+  navigation();
+  window.scrollTo(0,0);
+  const saved=savedGame();
   document.getElementById('controls').innerHTML=`<main class="startscreen"><div class="startinner">
     <section class="hero-copy">
-      <div class="hero-brand"><span class="brand-lockup hero-lockup" aria-label="THE LADDER"><span class="ladder-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><span class="wordmark">THE <b>LADDER</b></span><span class="brand-tagline">Sube. Decide. Sobrevive.</span></span></span><span class="hero-kicker">Career simulator</span></div>
-      <h1 class="hero-title">Tu carrera no será lineal.<br><em>Haz que cuente.</em></h1>
-      <p class="hero-sub">Empiezas con 18 años y un perfil vacío. Cada dos años eliges un proyecto, descubres sus consecuencias y publicas el resumen. Tu carrera termina a los 66; tu reputación, quién sabe.</p>
-      ${IS_CHALLENGE?`<div class="challenge-banner"><b>⚔️ Te han retado.</b> Misma semilla, decisiones distintas.${TARGET_SCORE?' Objetivo: '+TARGET_SCORE+' puntos.':''}</div>`:'<div class="challenge-banner"><b>📅 Reto '+WEEKLY_ID+'.</b> Una misma carrera para todo el mundo durante esta semana.</div>'}
-      <div class="era-picker"><span>${IS_CHALLENGE?'Época fijada por el reto':'Elige una época'}</span><div class="era-options">
-        ${ERAS.map(e=>`<button class="era-btn ${C.era===e.id?'sel':''}" data-era="${e.id}" ${IS_CHALLENGE?'disabled':''}><b>${e.n} · ${e.label}</b><small>${e.d}</small></button>`).join('')}
-      </div></div>
-      <div class="hero-actions"><button class="hero-cta" id="weekly">${IS_CHALLENGE?'Aceptar el reto':'Jugar reto semanal'}</button><button class="hero-secondary" id="free">Carrera libre</button></div>
-      <div class="hero-facts"><span><b>24</b> ciclos</span><span>decisiones <b>a ciegas</b></span><span>final <b>compartible</b></span></div>
-      <div class="start-note" style="text-align:left">Sin registro · una partida dura pocos minutos</div>
-      <div class="realnames-note">Organizaciones reales dentro de una simulación ficticia y satírica. THE LADDER no está afiliado ni patrocinado por ellas.</div>
-    </section>
-    <aside class="career-teaser" aria-label="Vista previa de una carrera">
-      <div class="teaser-cover"></div><div class="teaser-body"><div class="teaser-avatar">TÚ</div>
-        <div class="teaser-name">Tu próxima versión</div><div class="teaser-headline">De perfil junior a leyenda, burnout o gurú accidental</div><span class="teaser-open">#THELADDER</span>
-        <div class="teaser-path">
-          <div class="teaser-row"><span class="teaser-year">18</span><span class="teaser-role"><b>Eliges cómo empezar</b><span>La probabilidad permanece oculta</span></span><span class="teaser-level">L1</span></div>
-          <div class="teaser-row"><span class="teaser-year">34</span><span class="teaser-role"><b>La carrera se complica</b><span>Eventos, seguidores y decisiones</span></span><span class="teaser-level">?</span></div>
-          <div class="teaser-row"><span class="teaser-year">66</span><span class="teaser-role"><b>Tu legado profesional</b><span>Un resultado que nadie puede copiar</span></span><span class="teaser-level">FIN</span></div>
-        </div><div class="teaser-dots"></div>
+      <div class="hero-kicker">Simulador de carrera</div>
+      <h1 class="hero-title">Sube. Decide.<br><em>Sobrevive.<svg viewBox="0 0 390 20" aria-hidden="true"><path d="M5 15Q158 -3 385 9Q201 5 7 20Z" fill="#ffb400"/></svg></em></h1>
+      <p class="hero-sub">Tienes 18 años y el CV en blanco. Te quedan <strong>24 decisiones</strong> para llegar a la cima sin quemarte. Pase lo que pase, en LinkedIn sonará increíble.</p>
+      ${saved?`<button id="resume" class="resume"><span>Continuar partida</span><small>${escapeHtml(saved.name)} · ${18+saved.choices.length*2} años</small>${icon('arrow')}</button>`:''}
+      ${IS_CHALLENGE?`<div class="challenge-banner"><b>Te han retado${TARGET_SCORE?' a superar '+TARGET_SCORE+' puntos':''}.</b> Empiezas en ${requestedEra===C.era?C.era:'2026'} con las mismas oportunidades.</div>`:
+        `<div class="era-picker"><span>Elige tu año de inicio</span><div class="era-options">
+          ${ERAS.map(e=>`<button class="era-btn ${C.era===e.id?'sel':''}" data-era="${e.id}" aria-pressed="${C.era===e.id}"><b>${e.n}</b><small>${e.label}</small></button>`).join('')}
+        </div></div>`}
+      <div class="hero-actions">
+        ${IS_CHALLENGE?`<button class="hero-cta" id="weekly">Aceptar el reto ${icon('arrow')}</button><button class="hero-secondary" id="free">Carrera libre</button>`:
+          `<button class="hero-cta" id="free">Carrera libre ${icon('arrow')}</button><button class="hero-secondary" id="weekly">${icon('calendar')} Reto semanal</button>`}
       </div>
-    </aside>
-  </div></main>`;
+      <div class="start-note">${icon('clock')} Una decisión cada 2 años · Sin registro</div>
+    </section>
+    <figure class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 600 542" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="stairs" x1="0" x2="0.8" y1="0" y2="1">
+      <stop stop-color="#846aff"/><stop offset="1" stop-color="#5636de"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#4225be"/><stop offset="1" stop-color="#241759"/>
+    </linearGradient>
+    <path id="step" d="M0 0l82 -18 88 17-78 20z"/>
+    <path id="star" d="M0 -20Q2 -2 17 0Q2 2 0 20Q-2 2 -17 0Q-2 -2 0 -20Z"/>
+  </defs>
+  <circle cx="318" cy="271" r="220" fill="#e9e3ff"/>
+  <circle cx="390" cy="164" r="114" fill="#ffbe26"/>
+  <g stroke="#c6b7ff" stroke-width="2" stroke-linecap="round">
+    <path d="M47 291h96m-70 12h70M364 40h-70m34-11h-59M541 369h46m-65 11h29"/>
+    <path d="M37 388Q165 185 393 113" stroke-dasharray="6 9"/>
+  </g>
+  <path fill="#fff" d="M25 218q-1-18 25-18a31 31 0 0 1 61 -6q26 -4 28 24ZM428 271q0-24 34-27a39 39 0 0 1 76 -6q36 -5 39 33Z"/>
+  <g fill="#6745ff"><use href="#star" transform="translate(135 119)"/><use href="#star" transform="translate(536 175) scale(.7)"/></g>
+  <g fill="#ffb400"><use href="#star" transform="translate(69 357) scale(.8)"/><use href="#star" transform="translate(103 88) scale(.56)"/></g>
+  <path d="M15 480l400-94 162 47-366 95z" fill="#d9cfff"/>
+  <g transform="translate(59 442)">
+    <path d="M0 0l92 19v51L0 49ZM82-70l92 19v70L82 0ZM164-140l92 19v70l-92-19ZM246-210l92 19v70l-92-19ZM328-280l92 19v70l-92-19Z" fill="url(#stairs)"/>
+    <path d="M92 19l78-20 4-50 78-20 4-50 78-20 4-50 78-20 4-50 78-20V-33L92 70Z" fill="url(#shade)"/>
+    <g fill="#ac9aff" stroke="#bcaeff" stroke-width="2" stroke-linejoin="round">
+      <use href="#step"/><use href="#step" x="82" y="-70"/><use href="#step" x="164" y="-140"/><use href="#step" x="246" y="-210"/><use href="#step" x="328" y="-280"/>
+    </g>
+    <path d="M174 17v32M256-55V28M338-124V7M420-195V-13" stroke="#180d4a" opacity=".27" stroke-width="2"/>
+    <g stroke="#ffbf27" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M278-28l40-11 34-49 23 10 54-76 25 6 22-38m-29 12 29-12-1 33"/>
+    </g>
+  </g>
+  <ellipse cx="469" cy="164" rx="26" ry="5" fill="#5638ba"/>
+  <path d="M469 163V36" stroke="#241b40" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="469" cy="33" r="6" fill="#302061"/>
+  <path d="M471 41c28-17 57 16 93-1l-14 25 14 24c-40 16-57-17-93 2z" fill="#6c49ff"/>
+  <path d="M490 76h12m-5-7h12m-5-7h12" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="519" cy="56" r="3" fill="#ffbe00"/>
+  <ellipse cx="194" cy="370" rx="39" ry="6" fill="#4123ae" opacity=".5"/>
+  <ellipse cx="351" cy="233" rx="32" ry="5" fill="#4123ae" opacity=".5"/>
+  <g stroke="#201638" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Zancada, traje y maletín -->
+    <path fill="#ff996d" d="M203 324l-18 22 17 11 19-25zm122-116 3 19 21 1-3-22z"/>
+    <path fill="#fff" d="M179 335l22 10 5 15 18 5q6 5-1 10l-55-8zM324 219l19 2 8-7 12 9 10 1q8 6 2 10l-54 2Z"/>
+    <path d="M170 361l53 9m99-140 52-1m-20-10-4 5m-142 133-4 5"/>
+    <path fill="#211935" d="M207 184l49-7 73 0q16 0 19 18l3 18-31 2-4-10-54 28-14 49-31 62-34-15 33-74-17-46Z"/>
+    <path d="M260 230l-24-11m50-24 32 7 4 7m-87 30-1 32-28 55" stroke="#493865"/>
+    <path fill="#ff996d" d="M170 168l-34 11-2 11-11 4-7-8q0-9 13-14l35-22Zm132-26 27-29 2-12 8-7 4 5 11 2-4 13-10 5-21 38z"/>
+    <path d="M111 204l-5-12q-1-4 4-6l17-5q7-2 10 12" stroke-width="5"/>
+    <rect x="73" y="207" width="93" height="65" rx="8" fill="#ffb218" transform="rotate(-17 73 207)"/>
+    <path d="M80 232l49-1 38-25m-87 3 14 48" stroke-width="3"/>
+    <rect x="116" y="222" width="11" height="13" rx="2" fill="#fff" transform="rotate(-17 116 222)"/>
+    <path d="M135 178l-9 3q-5 4-1 7l7 1" fill="#ff996d"/>
+    <path fill="#ff996d" d="M228 116l16-25 16 11-10 25z"/>
+    <path d="M232 104l-32 10-48 38 14 25 44-21-19 41q32 24 72 19l15-60 39 4 18-29-15-13-21 13-37-15-12-5-6 14Z" fill="#fff"/>
+    <path d="M211 156l12-17m28-26-14 22-7-22m80 16 13 12m-163 8 13 22m26 17q31 13 59 12" stroke-width="2.6"/>
+    <path d="M239 124l8 3 2 10-13 36-12 4 1-11 14-30-4-5Z" fill="#754eff"/>
+    <path d="M246 93l-2-22 31-5-1 15 4 8-6 2-2 9q-5 8-18 0" fill="#ff996d"/>
+    <path d="M242 95q-9-3-10-15-18-9-7-24 7-6 15-3 6-13 19-6 13-8 22 1 13 18-10 23l-13 1-3 10-9-1Z" fill="#211935"/>
+    <path d="M248 88q-12-3-6-10 5-4 9 5" fill="#ff996d"/>
+    <path d="M266 79v2m-4 11 6 1" stroke-width="2.5"/>
+  </g>
+  <path d="M114 320h40m-20-10h31m124-228 11-8m-8 18 14-2" stroke="#281852" stroke-width="3.5" stroke-linecap="round"/>
+</svg></figure>
+  </div></main><footer class="realnames-note">Simulación satírica. Los sucesos son ficticios y las organizaciones mencionadas no patrocinan el juego.</footer>`;
   document.getElementById('controls').onclick=e=>{
     const era=e.target.closest('[data-era]');
-    if(era&&!IS_CHALLENGE){C.era=era.dataset.era;document.querySelectorAll('[data-era]').forEach(x=>x.classList.toggle('sel',x.dataset.era===C.era));return;}
+    if(era){
+      C.era=era.dataset.era;
+      document.querySelectorAll('[data-era]').forEach(x=>{x.classList.toggle('sel',x===era);x.setAttribute('aria-pressed',x===era)});
+    }
+    if(e.target.closest('#resume'))return resumeGame(saved);
     if(e.target.closest('#weekly')){
-      if(!IS_CHALLENGE){GAME_MODE='weekly';RUN_SEED=WEEKLY_SEED;rngState=RUN_SEED;}
+      if(!IS_CHALLENGE){GAME_MODE='weekly';RUN_SEED=WEEKLY_SEED;}
+      else {GAME_MODE=START_PARAMS.get('mode')==='weekly'?'weekly':'challenge';RUN_SEED=parsedSeed>>>0||1;TARGET_SCORE=Number.parseInt(START_PARAMS.get('beat'),10)||0;}
       identityCreation();
     }
-    if(e.target.closest('#free')){GAME_MODE='free';RUN_SEED=freshSeed();rngState=RUN_SEED;identityCreation();}
+    if(e.target.closest('#free')){GAME_MODE='free';TARGET_SCORE=0;RUN_SEED=freshSeed();identityCreation();}
   };
 }
 
@@ -747,12 +1001,12 @@ function identityCreation(){
   document.getElementById('controls').innerHTML=`<main class="identity-screen">
     <header class="identity-head"><span>${GAME_MODE==='weekly'?'Reto '+WEEKLY_ID:GAME_MODE==='challenge'?'Reto recibido':'Carrera libre'} · ${eraInfo().n}</span><h1>¿Quién vas a ser?</h1><p>Configura el perfil que verá tu red. Las consecuencias empiezan después.</p></header>
     <div class="identity-layout">
-      <aside class="identity-preview"><div class="preview-cover"></div><div class="preview-body"><div class="identity-avatar" id="identityAvatar">${initials}</div>
+      <aside class="identity-preview"><div class="preview-cover"></div><div class="preview-body"><div class="identity-avatar" id="identityAvatar">${escapeHtml(initials)}</div>
         <div class="preview-name" id="previewName">${escapeHtml(C.name.trim()||'Alex')}</div><div class="preview-headline" id="previewHeadline">Aspirante a ${selectedTrack.n}</div><div class="preview-meta">18 años · ${eraInfo().n} · estilo <span id="previewStyle">${selectedStyle.n}</span></div>
-        <div class="preview-stats"><div class="preview-stat"><b id="previewTec">${15+selectedStyle.tec}</b><span>Técnica</span></div><div class="preview-stat"><b id="previewRed">${4+selectedStyle.red}</b><span>Red</span></div><div class="preview-stat"><b id="previewEnergy">${96+selectedStyle.energy}</b><span>Energía</span></div></div>
-      </div><div class="profile-hint"><b>Vista previa viva.</b> Así empieza tu perfil; después el juego lo destroza o lo mejora.</div></aside>
+        <div class="preview-stats"><div class="preview-stat"><b id="previewTec">${15+selectedStyle.tec}</b><span>Técnica</span></div><div class="preview-stat"><b id="previewRed">${4+selectedStyle.red}</b><span>Red</span></div><div class="preview-stat"><b id="previewEnergy">${Math.min(100,96+selectedStyle.energy)}</b><span>Energía</span></div></div>
+      </div><div class="profile-hint"><b>Tu primer objetivo</b><br>Elige tu formación y consigue tu primer contrato. El resto de tu promoción también compite por subir.</div></aside>
       <section class="identity-form">
-        <div class="setup-section"><div class="setup-heading"><h2>Tu identidad</h2><span>Aparecerá en tus posts</span></div><div class="fl"><label>Nombre</label><input type="text" id="nm" placeholder="Alex" maxlength="18" value="${escapeHtml(C.name)}"></div><p class="identity-tip">Puedes usar un nombre real, uno inventado o dejarlo vacío.</p></div>
+        <div class="setup-section"><div class="setup-heading"><h2>Tu identidad</h2><span>Aparecerá en tus posts</span></div><div class="fl"><label for="nm">Nombre</label><input type="text" id="nm" placeholder="Alex" maxlength="18" value="${escapeHtml(C.name)}"></div><p class="identity-tip">Puedes usar un nombre real, uno inventado o dejarlo vacío.</p></div>
         <div class="setup-section"><div class="setup-heading"><h2>Especialización</h2><span>Qué quieres construir</span></div><div class="setup-list">
           ${TRACKS.map(t=>`<button class="setup-choice ${C.track===t.id?'sel':''}" data-tr="${t.id}"><span class="si">${t.ic}</span><span><b>${t.n}</b><em>${t.d}</em></span></button>`).join('')}
         </div></div>
@@ -768,7 +1022,7 @@ function identityCreation(){
     const track=TRACKS.find(t=>t.id===C.track)||TRACKS[1],style=CAREER_STYLES.find(s=>s.id===C.style)||CAREER_STYLES[1];
     document.getElementById('identityAvatar').textContent=(C.name.trim()||'A').slice(0,2).toUpperCase();document.getElementById('previewName').textContent=C.name.trim()||'Alex';
     document.getElementById('previewHeadline').textContent='Aspirante a '+track.n;document.getElementById('previewStyle').textContent=style.n;
-    document.getElementById('previewTec').textContent=15+style.tec;document.getElementById('previewRed').textContent=4+style.red;document.getElementById('previewEnergy').textContent=96+style.energy;
+    document.getElementById('previewTec').textContent=15+style.tec;document.getElementById('previewRed').textContent=4+style.red;document.getElementById('previewEnergy').textContent=Math.min(100,96+style.energy);
   };
   nameInput.oninput=()=>{C.name=nameInput.value;refreshPreview();};
   document.getElementById('controls').onclick=e=>{
@@ -777,7 +1031,11 @@ function identityCreation(){
     if(style){C.style=style.dataset.style;document.querySelectorAll('[data-style]').forEach(x=>x.classList.toggle('sel',x.dataset.style===C.style));}
     if(tr||style)refreshPreview();
     if(e.target.closest('#back'))creation();
-    if(e.target.closest('#confirm')){C.name=nameInput.value;startCareer();}
+    if(e.target.closest('#confirm')){
+      C.name=nameInput.value;
+      if(savedGame())dialog('¿Empezar de nuevo?','<p>La nueva partida sustituirá a la que tienes guardada.</p>','Empezar',startCareer);
+      else startCareer();
+    }
   };
 }
 
@@ -786,26 +1044,29 @@ function renderRail(){
   if(!G.track)return;
   const L=level();
   const meters=[['Técnica','tec',G.tec],['Reputación','rep',G.rep],['Red','red',G.red]];
+  const score=playerScore(),rank=cohortTable().findIndex(r=>r.me)+1;
+  const trophies=computeTrophies(),earned=trophies.filter(t=>t.earned).length;
+  const role=G.club.tier?levelName()+' · '+G.club.n:G.track.n+' · En formación';
   document.getElementById('rail').innerHTML=`
-  <div class="railcards">
-  <div class="card">
-    <div class="pcover"></div>
-    <div class="pbody">
-      <div class="pavatar ${G.otw?'otw':''}">${G.ini}</div>
-      <div class="pname">${G.name}</div>
-      <div class="phead">${levelName()} · ${G.track.n} en ${G.club.n}</div>
-      <div class="psub">Ciclo ${G.turns}/${GAME_TURNS} · ${G.year}</div>
-      <div class="ratingrow"><div class="ovrbox"><b class="num">${careerRating()}</b><span>OVR</span></div>
-        <div class="identitymeta"><span>Edad</span><b>${G.age} años</b><span>Fama</span><b>${fameLabel()}</b><span>Empresa</span><b>${G.club.n}</b></div>
+    <div class="gamebar card">
+      <div class="gameinfo">
+        <div class="pavatar ${G.otw?'otw':''}">${escapeHtml(G.ini)}</div>
+        <div class="bioline"><b>${escapeHtml(G.name)} <span>· ${G.age} años</span></b><small>${role}</small></div>
+        <button type="button" class="profile-toggle" aria-expanded="false" aria-controls="more-stats">Perfil ${icon('down')}</button>
       </div>
       <div class="quickstats">
-        <div class="quickstat"><span>Nivel</span><b>${L.lvl}</b></div>
-        <div class="quickstat energy ${G.energy<32?'low':''}"><span>Energía</span><b class="num">${Math.round(G.energy)}%</b></div>
-        <div class="quickstat"><span>Comp.</span><b class="num">${comp()}k€</b></div>
-        <div class="quickstat"><span>Seguidores</span><b class="num">${fmtK(G.followers)}</b></div>
+        <div class="quickstat"><span>Nivel</span><strong>${L.lvl}</strong></div>
+        <div class="quickstat energy ${G.energy<35?'low':''}"><span>Energía</span><strong>${Math.round(G.energy)}%</strong></div>
+        <div class="quickstat"><span>Sueldo</span><strong>${G.salary}k€</strong></div>
+        <div class="quickstat"><span>Seguidores</span><strong>${fmtK(G.followers)}</strong></div>
+        <div class="quickstat"><span>Puntos</span><strong>${score}</strong></div>
+        <div class="quickstat"><span>Puesto</span><strong>${rank}º <small>/ 4</small></strong></div>
       </div>
-      <details class="profile-more"><summary>Ver perfil completo</summary>
-        <div class="pstats">
+      <div class="game-progress"><b>Ciclo ${G.turns+1} de ${GAME_TURNS}</b><div class="steps">${Array.from({length:GAME_TURNS},(_,i)=>'<i class="'+(i<G.turns?'done':i===G.turns?'now':'')+'"></i>').join('')}</div><span>${G.year+1}–${G.year+TURN_YEARS}</span></div>
+      <div class="extra-stats" id="more-stats" hidden>
+        <div><div class="pstats">
+          <div class="pstat"><span>Perfil</span><b>${G.track.n} · ${careerRating()} OVR</b></div>
+          <div class="pstat"><span>Experiencia</span><b>${G.xp} XP${LEVELS[G.levelIdx+1]?' / '+LEVELS[G.levelIdx+1].xp+' XP para ascender':' · Nivel máximo'}</b></div>
           <div class="pstat"><span>Estilo</span><b>${CAREER_STYLES.find(s=>s.id===C.style)?.n||'Técnico'}</b></div>
           <div class="pstat"><span>Organización</span><b>${G.club.sector||G.club.type}</b></div>
           ${C.form!==null?`<div class="pstat"><span>Formación</span><b>${FORMACION[C.form].n}</b></div>`:''}
@@ -821,75 +1082,90 @@ function renderRail(){
         ${G.manager?`<div class="sideline">Manager: <b>${G.manager.n}</b></div>`:''}
         ${G.side?`<div class="sideline">⚡ <b>${G.side.n}</b> · ${fmtK(G.side.subs)} ${G.side.unit}</div>`:''}
         ${(()=>{const b=computeBadges();return b.length?`<div class="badges"><div class="bdgs">${b.map(x=>`<span class="bdg ${x.green?'green':''}"><em>${x.ic}</em>${x.n}${x.x?` <small>×${x.x}</small>`:''}</span>`).join('')}</div></div>`:''})()}
-      </details>
-    </div>
-  </div>
-  ${(()=>{const all=computeTrophies(),won=all.filter(t=>t.earned);return `<div class="card trophy-card"><div class="trophy-head"><b>🏆 Vitrina profesional</b><span>${won.length}/${all.length}</span></div><div class="trophy-grid">${all.map(t=>`<span class="trophy ${t.earned?'':'locked'}" title="${t.earned?t.n+' · '+t.d:t.secret?'Logro secreto':'Aún bloqueado'}">${t.earned?t.ic:'?'}</span>`).join('')}</div><div class="trophy-note">Los logros secretos se descubren jugando.</div></div>`})()}
-  </div>`;
+        </div>
+        <div>
+          <div class="trophy-head"><b>Vitrina profesional</b><span>${earned}/${trophies.length}</span></div>
+          <div class="goals">${trophies.map(t=>`<div class="goal ${t.earned?'earned':''}"><span>${t.earned?t.ic:'○'}</span>${t.earned?t.n:t.secret?'Logro secreto':t.d}</div>`).join('')}</div>
+        </div>
+      </div>
+    </div>`;
+  const toggle=document.querySelector('.profile-toggle'),details=document.getElementById('more-stats');
+  toggle.onclick=()=>{
+    details.hidden=!details.hidden;
+    toggle.setAttribute('aria-expanded',String(!details.hidden));
+  };
 }
 
 /* ═════════ CONTROLES ═════════ */
 function careerStage(){
   if(G.turns===0)return {n:'Formación',q:'Elige cómo invertir tus primeros dos años'};
-  if(G.age<26)return {n:'Primeros pasos',q:'Elige qué necesitas construir durante los próximos dos años'};
-  if(G.age<36)return {n:'Aceleración',q:'Elige dónde poner los próximos dos años de tu carrera'};
-  if(G.age<48)return {n:'Influencia',q:'Elige entre alcance, estabilidad y autonomía'};
-  if(G.age<58)return {n:'Madurez',q:'Elige qué quieres proteger y qué todavía quieres conquistar'};
-  return {n:'Legado',q:'Elige cómo quieres cerrar los próximos dos años'};
+  if(G.age<26)return {n:'Primeros pasos',q:'¿Qué quieres aprender?'};
+  if(G.age<36)return {n:'Aceleración',q:'¿Cuál es tu próximo paso?'};
+  if(G.age<48)return {n:'Influencia',q:'¿Dónde tendrás más impacto?'};
+  if(G.age<58)return {n:'Madurez',q:'¿Qué quieres conservar?'};
+  return {n:'Legado',q:'¿Qué quieres dejar atrás?'};
 }
 function careerProjects(){
-  if(G.turns===0)return FORMACION.map((f,i)=>({id:'formation',form:i,ic:f.ic,kind:f.kind,t:f.n,e:f.d,trade:['Red y prestigio','Base técnica','Salida rápida'][i]}));
+  if(!G.turns)return FORMACION.map((f,i)=>({id:'formation',form:i,ic:f.ic,kind:f.kind,t:f.n,e:f.d,trade:['Contactos','Técnica','Experiencia'][i]}));
+  const available=availableEmployers();
+  const offer=o=>offerComp(o)+'k€ de sueldo'+(o.eq?' + '+o.eq+'k€ en acciones':'');
   if(G.club.tier===0){
-    const available=availableEmployers(),startups=available.filter(e=>e.type==='startup'&&e.tier===1);
-    const startup=startups[startups.length-1]||available.find(e=>e.tier===1),consulting=available.find(e=>e.id==='consulting')||available[0];
+    const startups=available.filter(e=>e.type==='startup'&&e.tier===1);
+    const startup=startups[G.turns%startups.length],consulting=available.find(e=>e.id==='consulting');
     const independent=G.side
-      ?{id:'founder',ic:'⚡',kind:'Trabajo independiente',t:'Convertir '+G.side.n+' en tu primer trabajo',e:'Empiezas con menos sueldo y estructura, pero ganas autonomía, clientes y experiencia real.',trade:'Autonomía'}
-      :{id:'specialize',ic:'🛠️',kind:'Portfolio y especialización',t:'Seguir dos años construyendo experiencia pública',e:'Renuncias a un sueldo inmediato para mejorar técnica, red y pruebas visibles de tu trabajo.',trade:'Aprendizaje'};
+      ?{id:'founder',ic:'⚡',kind:'Trabajo independiente',t:'Vivir de '+G.side.n,e:'Tus primeros clientes pagan 24k€. Tú eliges los proyectos y asumes los gastos.',trade:'Autonomía'}
+      :{id:'specialize',ic:'🛠️',kind:'Proyecto propio',t:'Crear un portfolio público',e:'Dos años sin sueldo para ganar técnica y contactos. Podrás trabajar por tu cuenta.',trade:'Aprendizaje'};
     return [
-      {id:'jump',ic:'🚀',kind:'Primera apuesta',t:'Intentar entrar en '+startup.n,e:'Más responsabilidad, equity y aprendizaje rápido; menos estabilidad y un proceso exigente.',target:startup,trade:'Alta varianza'},
-      {id:'stableJob',ic:'🏢',kind:'Primer empleo',t:'Empezar en '+consulting.n,e:'Sueldo estable, proyectos variados y una progresión más previsible durante dos años.',target:consulting,trade:'Estabilidad'},
+      {id:'jump',ic:'🚀',kind:'Startup',t:'Entrevistarte en '+startup.n,e:offer(startup)+'. Si no te eligen, sigues formándote.',target:startup,trade:'Riesgo alto'},
+      {id:'stableJob',ic:'🏢',kind:'Consultoría',t:'Firmar con '+consulting.n,e:'Contrato garantizado por '+consulting.base+'k€. El equipo cambia con cada cliente.',target:consulting,trade:'Estabilidad'},
       independent
     ];
   }
-  const available=availableEmployers();
-  const reachable=available.filter(e=>e.n!==G.club.n&&e.tier>=Math.max(1,G.club.tier)&&e.tier<=Math.min(4,G.club.tier+1)&&e.minTec<=G.tec+14&&e.minRep<=G.rep+14);
-  const fallback=available.filter(e=>e.n!==G.club.n&&e.tier<=Math.min(4,G.club.tier+1));
-  const target=pick(reachable.length?reachable:fallback.length?fallback:available.filter(e=>e.n!==G.club.n));
-  const jumpTitle=G.age<30?'Acelerar con un cambio a ':G.age<46?'Competir por un puesto en ':G.age<58?'Aceptar un proceso senior en ':'Cerrar tu carrera con un reto en ';
-  const stayTitle=G.age<30?'Pedir más responsabilidad en ':G.age<48?'Negociar una promoción interna en ':'Consolidar tu influencia en ';
+  const reachable=available.filter(e=>e.n!==G.club.n&&e.tier>=G.club.tier&&e.tier<=G.club.tier+1&&e.minTec<=G.tec+14&&e.minRep<=G.rep+14);
+  const target=pick(reachable.length?reachable:available.filter(e=>e.n!==G.club.n&&e.tier<=G.club.tier+1));
+  const manager=G.manager?.q==='bad'?'Tu jefe pone trabas.':G.manager?.q==='good'?'Tu responsable te apoya.':'Tu equipo cuenta contigo.';
+  const internal=G.club.id==='own'
+    ?{id:'stay',ic:'💼',kind:'Negocio propio',t:'Negociar un contrato grande',e:'Un cliente podría pagar un 10% más. Necesitarás convencer a su comité.',trade:'Ingresos'}
+    :{id:'stay',ic:'💼',kind:'Crecimiento interno',t:'Pedir un aumento en '+G.club.n,e:manager+' Hay un 10% más en juego y conservas tus acciones.',trade:'Continuidad'};
   let third;
-  if(G.energy<35)third={id:'recover',ic:'🧘',kind:'Salud y continuidad',t:'Bajar el ritmo durante dos años',e:'Recuperas energía y reduces riesgo de burnout; la promoción y la visibilidad tendrán que esperar.',trade:'Recuperación'};
-  else if(G.age>=52)third={id:'mentor',ic:'🌱',kind:'Legado profesional',t:'Mentorizar a la siguiente generación',e:'Ganas influencia y red sin perseguir otro logo; el crecimiento salarial será menor.',trade:'Influencia'};
-  else if(G.side)third={id:'build',ic:'⚡',kind:'Proyecto propio',t:'Invertir dos años en '+G.side.n,e:'Más autonomía y potencial futuro a cambio de energía y foco en tu empleo principal.',trade:'Autonomía'};
-  else third={id:'specialize',ic:G.track.id==='res'?'🔬':G.track.id==='ing'?'🧩':'📦',kind:'Especialización visible',
-    t:G.track.id==='res'?'Abrir una línea de investigación propia':G.track.id==='ing'?'Construir un producto open source':'Lanzar un producto pequeño con usuarios',
-    e:'Creces en técnica, reputación y red; sacrificas energía y velocidad de promoción interna.',trade:'Especialización'};
+  if(G.energy<40)third={id:'recover',ic:'🧘',kind:'Salud',t:'Pactar una jornada reducida',e:'Recuperas energía. A cambio, renuncias a la subida de sueldo de este ciclo.',trade:'Recuperación'};
+  else if(G.age>=52)third={id:'mentor',ic:'🌱',kind:'Legado',t:'Formar a tu relevo',e:'Das una charla y amplías tu red. Te queda menos tiempo para ascender.',trade:'Influencia'};
+  else if(G.side)third={id:'build',ic:'⚡',kind:'Proyecto propio',t:'Hacer crecer '+G.side.n,e:'Ya tienes '+fmtK(G.side.subs)+' '+G.side.unit+'. Invertir tus fines de semana puede multiplicar el alcance.',trade:'Desgaste'};
+  else third={id:'specialize',ic:G.track.id==='res'?'🔬':G.track.id==='ing'?'🧩':'📦',kind:'Especialización',
+    t:G.track.id==='res'?'Publicar tus investigaciones':G.track.id==='ing'?'Crear una librería abierta':'Lanzar un producto de pago',
+    e:'Ganas técnica y contactos a cambio de noches de trabajo. El proyecto puede generar ingresos.',trade:'Autonomía'};
   return [
-    {id:'jump',ic:'↗️',kind:'Cambio de empresa',t:jumpTitle+target.n,e:target.sector+' · Más compensación y alcance; vuelves a demostrar tu valor desde cero.',target,trade:'Riesgo alto'},
-    {id:'stay',ic:'🏢',kind:'Crecimiento interno',t:stayTitle+G.club.n,e:'Conservas contexto, equipo y vesting. El resultado dependerá de tu rendimiento y de tu manager.',trade:'Riesgo medio'},
-    third
+    {id:'jump',ic:'↗',kind:'Cambio de empresa',t:'Optar a un puesto en '+target.n,
+      e:offer(target)+'. '+(offerComp(target)<G.salary?'Bajarías de sueldo.':'Toca demostrar lo que vales.'),target,trade:'Riesgo alto'},
+    internal,third
   ];
+}
+function beginCycle(route,i){
+  choices.push(i);
+  G.cycleStart={year:G.year,tec:G.tec,followers:G.followers,energy:G.energy,xp:G.xp,level:G.levelIdx,score:playerScore(),rank:cohortTable().findIndex(r=>r.me)+1};
+  G.collectingCycle=true;G.cycleNotes=[];G.routes=null;
+  G.lastRoute={id:route.id,kind:route.kind,t:route.t,target:route.target?.n};
 }
 function signed(v,suffix=''){const n=Math.round(v);return (n>0?'+':'')+n+suffix;}
 function chooseProject(i){
-  const route=G.routes&&G.routes[i];if(!route)return;
-  G.cycleStart={year:G.year,tec:G.tec,followers:G.followers,energy:G.energy};
-  G.collectingCycle=true;G.cycleNotes=[];
-  G.lastRoute={id:route.id,kind:route.kind,t:route.t};
+  const route=G.routes?.[i];if(!route)return;
+  beginCycle(route,i);
   G.routes=null;document.getElementById('controls').onclick=null;
   if(route.id==='formation'){
     const F=FORMACION[route.form],S=CAREER_STYLES.find(s=>s.id===C.style)||CAREER_STYLES[1];C.form=route.form;
+    if(route.form===2)G.xp+=7;
+    if(route.form===0)G.energy-=8;
     G.tec=clamp(F.tec+S.tec,10,99);G.red=clamp(F.red+S.red,0,100);G.rep=clamp(F.rep+S.rep,0,100);G.followers=Math.max(G.followers,F.followers);G.peakFollowers=Math.max(G.peakFollowers,G.followers);
     post({author:AUTHORS.me,tag:F.kind.toUpperCase(),tagCls:route.form===0?'g':route.form===1?'b':'p',
       text:'He elegido <b>'+F.n+'</b>. '+F.d+' No sé adónde lleva todavía. Esa es exactamente la gracia.'});
   }
   if(route.id==='stay'){
     const managerBoost=G.manager?.q==='good'?12:G.manager?.q==='bad'?-16:0;
-    const p=clamp(52+(G.tec-50)*.45+G.red*.12+managerBoost,25,88),win=roll(p);
-    if(win){G.xp+=7+G.club.tier;G.salary=Math.round(G.salary*1.1);G.rep=clamp(G.rep+3,0,100);G.energy=clamp(G.energy+2,0,100);
-      post({author:AUTHORS.me,tag:'CRECIMIENTO INTERNO',tagCls:'g',text:'Aposté por quedarme en <b>'+G.club.n+'</b>, pedí más responsabilidad y la conversación terminó en promoción y ajuste salarial.'+oddsLine(p,true)});
+    const p=clamp(52+(G.tec-50)*.45+G.red*.12+managerBoost-(G.energy<35?18:0),15,88),win=resolveChance(p);
+    if(win){G.xp+=8+G.club.tier;G.red=clamp(G.red+2,0,100);G.salary=Math.round(G.salary*1.1);G.rep=clamp(G.rep+3,0,100);G.energy=clamp(G.energy+2,0,100);
+      post({author:AUTHORS.me,tag:'CRECIMIENTO INTERNO',tagCls:'g',text:'Aposté por quedarme en <b>'+G.club.n+'</b>, pedí más responsabilidad y la conversación terminó en promoción y ajuste salarial.'});
     }else{G.xp+=2;G.energy=clamp(G.energy+6,0,100);G.rep=clamp(G.rep+1,0,100);
-      post({author:AUTHORS.me,tag:'PROMOCIÓN APLAZADA',tagCls:'r',text:'Decidí crecer dentro de <b>'+G.club.n+'</b>, pero el presupuesto, el headcount y el famoso «todavía no» ganaron esta ronda.'+oddsLine(p,false)});
+      post({author:AUTHORS.me,tag:'PROMOCIÓN APLAZADA',tagCls:'r',text:'Decidí crecer dentro de <b>'+G.club.n+'</b>, pero el presupuesto, el headcount y el famoso «todavía no» ganaron esta ronda.'});
     }
   }
   if(route.id==='stableJob'){
@@ -904,18 +1180,19 @@ function chooseProject(i){
   }
   if(route.id==='jump'){
     const o=route.target,gap=Math.max(0,o.tier-G.club.tier);
-    const p=clamp(48+(G.tec-o.minTec)*1.05+(G.rep-o.minRep)*.65-gap*7,14,90),win=roll(p);
+    const p=clamp(48+(G.tec-o.minTec)*1.05+(G.rep-o.minRep)*.65-gap*7-(G.energy<35?18:0),10,90),win=resolveChance(p);
     if(win){
+      G.xp+=5+gap*3;G.rep=clamp(G.rep+2,0,100);
       G.club=o;if(!G.clubs.includes(o.n))G.clubs.push(o.n);xpStart(o.n);
       G.salary=Math.round(offerComp(o));G.equity+=o.eq;G.manager=pick(MANAGERS);G.energy=clamp(G.energy-4,0,100);G.red=clamp(G.red+3,0,100);
-      post({author:AUTHORS.me,tag:'PROYECTO GANADOR',tagCls:'g',text:'Me lancé a por <b>'+o.n+'</b> y conseguí el asiento. En LinkedIn lo llamaré una decisión meditada; hubo bastante vértigo.'+oddsLine(p,true)});
+      post({author:AUTHORS.me,tag:'PROYECTO GANADOR',tagCls:'g',text:'Me lancé a por <b>'+o.n+'</b> y conseguí el asiento. En LinkedIn lo llamaré una decisión meditada; hubo bastante vértigo.'});
     }else{
       G.energy=clamp(G.energy-3,0,100);G.rep=clamp(G.rep+1,0,100);
-      post({author:AUTHORS.me,tag:'PUERTA CERRADA',tagCls:'r',text:'Intenté dar el salto a <b>'+o.n+'</b>. Llegué lejos, pero el correo terminó con «hemos decidido avanzar con otros perfiles».'+oddsLine(p,false)});
+      post({author:AUTHORS.me,tag:'PUERTA CERRADA',tagCls:'r',text:'Intenté dar el salto a <b>'+o.n+'</b>. Llegué lejos, pero el correo terminó con «hemos decidido avanzar con otros perfiles».'});
     }
   }
   if(route.id==='build'){
-    G.energy=clamp(G.energy-6,0,100);G.tec=clamp(G.tec+2,10,99);G.rep=clamp(G.rep+2,0,100);G.red=clamp(G.red+3,0,100);
+    G.energy=clamp(G.energy-6,0,100);G.tec=clamp(G.tec+1,10,99);G.rep=clamp(G.rep+1,0,100);G.red=clamp(G.red+2,0,100);
     const gained=Math.max(40,Math.round(G.side.subs*(.35+rand()*.55)));G.side.subs+=gained;
     post({author:AUTHORS.me,tag:'PROYECTO PROPIO',tagCls:'p',text:'Reservé una parte real de estos dos años para <b>'+G.side.n+'</b>. Sumó +'+fmtK(gained)+' '+G.side.unit+', aunque mi energía notó cada noche de trabajo.'});
   }
@@ -929,51 +1206,76 @@ function chooseProject(i){
     post({author:AUTHORS.me,tag:'BAJAR EL RITMO',tagCls:'b',text:'Durante estos dos años protegí horarios, salud y vida fuera del trabajo. No hubo gran titular ni ascenso, pero volví a tener energía para decidir con claridad.'});
   }
   if(route.id==='mentor'){
-    G.energy=clamp(G.energy+3,0,100);G.rep=clamp(G.rep+6,0,100);G.red=clamp(G.red+8,0,100);G.xp+=4;G.talks++;
+    G.energy=clamp(G.energy+3,0,100);G.rep=clamp(G.rep+3,0,100);G.red=clamp(G.red+3,0,100);G.xp+=3;G.talks++;
     post({author:AUTHORS.me,tag:'LEGADO',tagCls:'g',text:'Elegí dedicar dos años a mentorizar, documentar lo aprendido y abrir puertas a otras personas. Menos carrera hacia arriba; más impacto que permanece.'});
   }
-  playYear();
+  playCycle();
 }
 function renderControls(){
-  if(G.retired||!G.track)return;
-  if(G.pendingEvent){document.getElementById('controls').innerHTML='';return;}
-  if(!G.routes)G.routes=careerProjects();
-  const s=G.lastCycle,stage=careerStage();
+  if(G.pendingEvent)return renderEvent();
+  const stage=careerStage();
+  const title=!G.turns?'¿Dónde te formas?':!G.club.tier?'¿Cómo entras al mercado?':G.energy<35?'¿Hasta dónde puedes llegar?':G.turns===23?'Tu última decisión':stage.q;
   document.getElementById('controls').innerHTML=`
-  ${s?`<div class="cyclecard"><span class="years">${s.from}–${s.to}</span><span class="summary"><b>Tu último ciclo · ${s.club}</b><span class="deltas">${signed(s.tec,' técnica')} · ${signed(s.followers,' seguidores')} · ${signed(s.energy,' energía')}</span></span></div>`:''}
-  <div class="careerpick">
-    <div class="careerhead"><div><span>Ciclo ${G.turns+1} de ${GAME_TURNS} · ${G.age} años · ${stage.n}</span><b>${stage.q}</b></div><em>${G.year+1}–${G.year+TURN_YEARS} · 2 años</em></div>
+  <section class="careerpick">
+    <div class="careerhead"><span class="eyebrow">${stage.n} · ${G.age} años</span><h2>${title}</h2></div>
+    ${G.energy<35?'<div class="warning">Energía baja. Te costará más cambiar de trabajo o conseguir una subida.</div>':''}
     <div class="careeropts">${G.routes.map((r,i)=>`<button class="careeropt ${r.id}" data-route="${i}">
-      <span class="ico">${r.ic}</span><span class="copy"><span class="kind">${r.kind}</span><b>${r.t}</b><small>${r.e}</small><span class="trade">${r.trade}</span></span><span class="arr">→</span>
+      <span class="ico ico${i}">${r.ic}</span><span class="copy"><span class="kind">${r.kind}</span><b>${r.t}</b><small>${r.e}</small></span><span class="arr">${icon('arrow')}</span>
     </button>`).join('')}</div>
-  </div>
+  </section>
   ${G.turns>=18?'<div style="text-align:center"><button class="retirebtn" id="ret">Retirarte antes de tiempo</button></div>':''}`;
-  document.getElementById('controls').onclick=e=>{const b=e.target.closest('[data-route]');if(b)chooseProject(+b.dataset.route);};
-  const retire=document.getElementById('ret');if(retire)retire.onclick=finalCard;
+  document.getElementById('controls').onclick=e=>{
+    const b=e.target.closest('[data-route]');
+    if(b)chooseProject(+b.dataset.route);
+    else if(e.target.closest('#ret'))dialog('¿Retirarte a los '+G.age+' años?','<p>Tu carrera terminará aquí, con '+playerScore()+' puntos.</p>','Jubilarme',finalCard);
+  };
+}
+function renderRecap(){
+  const s=G.lastCycle;
+  const deltas=s?[[s.points,'pts'],[s.energy,'energía'],[s.followers,'seguidores']]:[];
+  const odds=s?.chance&&s.chance<100?s.chance+'% de opciones':'';
+  document.getElementById('recap').innerHTML=s?`
+    <div class="recap card ${s.win===false?'setback':''}">
+      <div class="result-meta"><b>${s.from}–${s.to}</b> ${odds?'<span>· '+odds+'</span>':''}</div>
+      <div class="headline">${s.title}${s.levelUp?' <small>↑ '+LEVELS[G.levelIdx].lvl+'</small>':''}</div>
+      <div class="deltas">${deltas.map(([v,u])=>'<span class="'+(Math.round(v)<0?'loss':'')+'">'+signed(v)+' '+u+'</span>').join('')}</div>
+      ${s.twist?'<div class="newsflash">⚡ '+s.twist+'</div>':''}
+      ${s.burnout?'<div class="newsflash">Baja por agotamiento. Vuelves con energía, pero este ciclo no ganas experiencia.</div>':''}
+    </div>`:'';
+}
+function renderStandings(){
+  const rows=cohortTable(),s=G.lastCycle;
+  const gain=s?.rankGain;
+  const target=TARGET_SCORE?'<span>Reto · supera '+TARGET_SCORE+' pts</span>':'';
+  document.getElementById('standings').innerHTML=`
+    <section class="board card">
+      <div class="boardtitle"><b>Tu promoción</b>${target||(gain?'<span>'+signed(gain)+' en la clasificación</span>':'<span>Clasificación en directo</span>')}</div>
+      ${rows.map((r,i)=>`<div class="rankrow ${r.me?'mine':''}">
+        <span>${i+1}º</span><span class="rival-avatar" style="background:${r.col}">${escapeHtml(r.ini)}</span>
+        <strong>${r.me?'Tú':r.n}</strong><small>${r.club}</small><b>${r.score} pts</b></div>`).join('')}
+    </section>`;
+}
+function historyRows(){
+  return G.seasons.slice().reverse().map(s=>`<details class="year">
+    <summary><span>${s.age} años</span><div><b>${s.route}</b><small>${s.from}–${s.to} · ${s.level} · ${s.club}</small></div><strong>${signed(s.points)} pts</strong>${icon('down')}</summary>
+    <div class="history-text">${s.normal}<details><summary>Leer publicación original</summary>${s.post}</details></div>
+  </details>`).join('');
 }
 function renderCareerLog(){
-  if(!G.track)return;
-  const rows=G.seasons.slice().reverse();
-  document.getElementById('careerlog').innerHTML=`<section class="worldpanel" aria-label="Mercado y promoción ficticia">
-    <div class="marketline"><span>🗞️</span><div><b>Mercado simulado · ${G.year}</b><small>${G.marketHeadline||eraInfo().trend}</small></div></div>
-    <div class="rival-head"><b>Tu promoción</b><span>Personajes ficticios · misma edad</span></div>
-    <div class="rival-grid">${G.rivals.map(r=>`<div class="rival"><span class="rival-avatar" style="background:${r.col}">${r.ini}</span><span class="rival-copy"><b>${r.n}</b><span>${r.club} · L${r.level+1}</span></span><span class="rival-ovr"><b>${r.ovr}</b><span>OVR</span></span></div>`).join('')}</div>
-  </section><section class="careerlog" aria-label="Trayectoria profesional">
-    <div class="careerlog-title"><b>🏆 Tu trayectoria profesional</b><span>${G.turns}/${GAME_TURNS} ciclos · jubilación a los 66</span></div>
-    ${rows.length?`<div class="careercols"><span>Edad</span><span>Proyecto</span><span>Nivel</span><span>Comp.</span><span>Seguidores</span></div>
-      ${rows.map(s=>`<div class="careerrow"><div class="careerrow-main">
-        <span class="careerage">${s.age}</span><span class="careerjob"><b>${s.club}</b><span>${s.from}–${s.to} · ${s.role}${s.sector?' · '+s.sector:''}</span></span>
-        <span class="levelpill">${s.level}</span><span class="comppill num">${s.comp}k€</span><span class="followpill num">${fmtK(s.followers)}</span>
-      </div><div class="careerroute">📝 ${s.summary||((s.kind||'Etapa profesional')+' · '+(s.route||G.track.n))}</div>${s.event?`<div class="careerevent">⚡ ${s.event}</div>`:''}</div>`).join('')}`
-      :'<div class="careerlog-empty">Tu historia empieza aquí…<br>Elige tu primer proyecto sin saber cómo acabará.</div>'}
-  </section>`;
+  document.getElementById('careerlog').innerHTML=`
+    <div class="market"><b>Mercado · ${G.year}</b> ${G.marketHeadline}</div>
+    ${G.turns?`<section class="history card"><h3>Trayectoria <small>${G.turns} de ${GAME_TURNS} ciclos</small></h3>${historyRows()}</section>`:''}`;
 }
-const renderAll=()=>{renderRail();renderControls();renderCareerLog();};
-const finishOrRender=()=>G.turns>=GAME_TURNS?finalCard():renderAll();
+function renderAll(){
+  if(!G.pendingEvent&&!G.routes)G.routes=careerProjects();
+  if(restoring)return;
+  renderRail();renderControls();renderRecap();renderStandings();renderCareerLog();saveGame();
+  window.scrollTo(0,0);
+}
 
 /* ═════════ CICLO DE DOS AÑOS ═════════ */
-function playYear(){
-  const cycleStart=G.cycleStart||{year:G.year,tec:G.tec,followers:G.followers,energy:G.energy};
+function playCycle(){
+  const cycleStart=G.cycleStart;
   G.turns++;G.age+=TURN_YEARS;G.year+=TURN_YEARS;
   if(G.otw){G.otw=false;
     post({author:AUTHORS.sys,tag:'RECORDATORIO',tagCls:'g',mute:true,
@@ -1007,8 +1309,14 @@ function playYear(){
   G.energy=clamp(G.energy-(1+yearlyLoad*.65+rand()*2.5),0,100);
 
   // XP y promo
-  G.xp+=G.club.tier===0?2:5+G.club.tier*2+(G.tec>70?2:0)+(G.mgmt?2:0);
-  const before=G.levelIdx;level();
+  const exhausted=G.energy<=0;
+  if(exhausted){
+    G.xp=cycleStart.xp;G.burnouts++;G.energy=32;G.hitos.push('Baja por agotamiento ('+G.year+')');
+    post({author:AUTHORS.hr,tag:'BAJA POR AGOTAMIENTO',tagCls:'r',text:'Me quedé sin energía. Tuve que parar y perdí la experiencia del ciclo. Vuelvo con un 32% de energía.'});
+  }else{
+    G.xp+=G.club.tier===0?2:5+G.club.tier*2+(G.tec>70?2:0)+(G.mgmt?2:0);
+  }
+  const before=G.levelIdx;G.xp=Math.max(G.xp,LEVELS[before].xp);level();
   if(G.levelIdx>before){
     G.salary=Math.round(G.salary*1.1);G.rep=clamp(G.rep+3,0,100);
     G.hitos.push('Promo a '+levelName()+' ('+G.year+')');
@@ -1026,12 +1334,12 @@ function playYear(){
       G.hindex=Math.min(G.papers,Math.round(Math.sqrt(G.citas/9)));
       ownLines.unshift(out>0?'Este ciclo: <b>'+out+' paper'+(out>1?'s':'')+'</b> publicados y +'+c+' citas (h-index '+G.hindex+'). El revisor 2 sigue sin quererme, pero las citas no mienten.':'Dos años sin publicar. A veces el mejor paper es el que no escribes. (Es mentira, estoy fatal.)');
       if(out>0&&G.tec>72&&roll(28)){G.hitos.push('Best paper ('+G.year+')');G.rep=clamp(G.rep+8,0,100);
-        post({author:AUTHORS.news,tag:'PREMIO',tagCls:'o',text:'<b>'+G.name+'</b> gana el best paper de la conferencia grande del año. Su hilo explicándolo tiene más citas que el paper.'});}
+        post({author:AUTHORS.news,tag:'PREMIO',tagCls:'o',text:'<b>'+escapeHtml(G.name)+'</b> gana el best paper de la conferencia grande del año. Su hilo explicándolo tiene más citas que el paper.'});}
     } else {
       G.products+=out;const s=out*Math.round(G.tec*14);G.stars+=s;G.citas+=out*Math.round(G.tec/6);
       ownLines.unshift(out>0?'Balance del ciclo: <b>'+out+' producto'+(out>1?'s':'')+'</b> en producción y +'+s+' ★ en GitHub. Detrás de cada demo bonita hay un try/except del que no hablo.':'Dos años de deuda técnica y reuniones. Alguien tenía que hacerlo, y ese alguien no sale en las keynotes.');
       if(out>0&&G.tec>72&&roll(26)){G.hitos.push('Producto del año ('+G.year+')');G.rep=clamp(G.rep+7,0,100);
-        post({author:AUTHORS.news,tag:'DESTACADO',tagCls:'o',text:'El lanzamiento de <b>'+G.name+'</b> aparece en todas las newsletters del sector esta semana. Sí, en esa también.'});}
+        post({author:AUTHORS.news,tag:'DESTACADO',tagCls:'o',text:'El lanzamiento de <b>'+escapeHtml(G.name)+'</b> aparece en todas las newsletters del sector esta semana. Sí, en esa también.'});}
     }
   } else {
     G.rep=clamp(G.rep+2,0,100);
@@ -1042,7 +1350,7 @@ function playYear(){
   if(G.side){
     const gr=Math.round(G.side.subs*(.16+rand()*.38))+12;
     G.side.subs+=gr;
-    const inc=Math.round(G.side.subs/(G.side.type==='saas'?60:200));
+    const inc=Math.min(65,Math.round(G.side.subs/(G.side.type==='saas'?60:200)));
     if(inc>2){G.vested+=inc;ownLines.push('⚡ '+G.side.n+': +'+gr+' '+G.side.unit+' este ciclo y '+inc+'k€ de ingreso extra. Construir en público funciona (y da un miedo horrible).');}
     G.energy=clamp(G.energy-1,0,100);
   }
@@ -1055,7 +1363,7 @@ function playYear(){
   // vesting
   if(G.equity>0){const v=Math.round(G.equity*.3);G.vested+=v;G.equity-=v;}
 
-  G.salary=Math.round(G.salary*1.055);
+  if(G.lastRoute.id!=='recover')G.salary=Math.round(G.salary*1.055);
   G.maxComp=Math.max(G.maxComp,comp());
 
   // post propio del ciclo — máx 2 frases, con la energía baja el tono cambia
@@ -1064,37 +1372,63 @@ function playYear(){
       'Voy a ser honest'+(rand()<.5?'o':'a')+': este ciclo ha sido duro. El feed solo enseña las promos; detrás hay domingos con el estómago cerrado. Si estás igual: no estás solo.'];
     ownTag=ownTag||'POST VULNERABLE';ownTagCls='r';
   }
-  post({author:AUTHORS.me,tag:ownTag,tagCls:ownTagCls,text:ownLines.filter(Boolean).slice(0,2).join('\n\n')});
+  post({author:AUTHORS.me,tag:ownTag,tagCls:ownTagCls,production:true,text:ownLines.filter(Boolean).slice(0,2).join('\n\n')});
 
   // uno o dos giros raros por carrera: sorpresa sin otra capa de controles
   const twistP=G.turns>=20&&G.twists<2?35:G.turns>=8?10:4;
-  if(G.twists<2&&roll(twistP))plotTwist();
+  if(G.twists<2&&G.turns>2&&G.club.tier&&roll(twistP))plotTwist();
 
   // ruido del feed: la carrera de los demás también existe (y duele)
-  if(roll(20))ambientPost();
+  if(G.club.tier&&roll(20))ambientPost();
 
   // tu promoción y el mercado avanzan aunque tú no mires el feed
   advanceRivals();marketPulse();
 
-  const cycleSummary=buildCycleSummary(cycleStart.year+1,G.year);
+  level();
+  const summary=buildCycleSummary();
   G.collectingCycle=false;
-  post({author:AUTHORS.me,tag:'RESUMEN DE CICLO',tagCls:cycleSummary.tagCls,text:cycleSummary.post,summary:true,
-    summaryDelta:G.followers-cycleStart.followers,normalText:cycleSummary.normal});
+  const score=playerScore(),rank=cohortTable().findIndex(r=>r.me)+1;
   G.lastCycle={from:cycleStart.year+1,to:G.year,club:G.club.n,tec:G.tec-cycleStart.tec,
-    followers:G.followers-cycleStart.followers,energy:G.energy-cycleStart.energy};
-  G.seasons.push({from:G.lastCycle.from,to:G.lastCycle.to,age:G.age,club:G.club.n,role:levelName(),
-    sector:G.club.sector||'',level:LEVELS[G.levelIdx].lvl,comp:comp(),followers:G.followers,kind:G.lastRoute?.kind,route:G.lastRoute?.t,summary:cycleSummary.log,event:G.cycleEvent||''});
-  G.cycleStart=null;G.cycleEvent='';G.cycleNotes=[];
+    followers:G.followers-cycleStart.followers,energy:G.energy-cycleStart.energy,points:score-cycleStart.score,
+    burnout:exhausted,rankGain:cycleStart.rank-rank,levelUp:G.levelIdx>cycleStart.level,twist:summary.twist,
+    title:summary.title,chance:G.lastRoute.chance,win:G.lastRoute.win};
+  G.seasons.push({from:G.lastCycle.from,to:G.year,age:G.age,club:G.club.n,role:levelName(),
+    level:LEVELS[G.levelIdx].lvl,comp:comp(),followers:G.followers,route:G.lastRoute.t,
+    summary:summary.log,post:summary.post,normal:summary.normal,points:G.lastCycle.points});
+  post({author:AUTHORS.me,tag:'RESUMEN DE CICLO',tagCls:summary.tagCls,text:summary.post,summary:true,
+    summaryDelta:G.lastCycle.followers,normalText:summary.normal});
+  G.cycleStart=null;G.cycleNotes=[];
 
-  // Los proyectos mueven la carrera; los eventos quedan como dilemas excepcionales.
-  if(G.turns>=3&&G.turns<GAME_TURNS&&roll(22))queueEvent();
-
-  if(G.turns>=GAME_TURNS&&!G.pendingEvent)return finalCard();
-  renderAll();renderPending();
+  // Un único dilema ocupa el turno, también si se activa por agotamiento.
+  if(G.turns<GAME_TURNS&&G.club.tier){
+    if(G.energy<15&&(!G.used.burnout||G.turns-G.used.burnout>=5)){
+      G.used.burnout=G.turns;
+      G.pendingEvent=EVENTS.find(ev=>ev.id==='burnout');
+    }
+    else if(G.turns>=3&&roll(28))queueEvent();
+  }
+  if(G.turns>=GAME_TURNS)return finalCard();
+  renderAll();
 }
 
 /* ═════════ EVENTOS (pool v4) ═════════ */
 const EVENTS=[
+ {id:'alumni',k:'Mensaje privado',w:5,once:true,cond:()=>G.turns>=3&&G.turns<=9&&G.club.id!=='own',
+  h:()=>['Una compañera de IE te escribe','Tu tutor de la UPM vuelve a llamarte','Tu pareja de prácticas de Ironhack tiene una idea'][C.form],
+  p:()=>['«Me queda una plaza para el encuentro de inversores. Tendrías que presentar mañana y salir en el vídeo del evento.»','«Han aceptado nuestro artículo. Falta repetir los experimentos. ¿Te apuntas aunque tengas que gastar vacaciones?»','«¿Te acuerdas de la demo del bootcamp? Hay una empresa dispuesta a pagar si la adaptamos. Lo quiere para el lunes.»'][C.form],
+  o:[{t:'Reservar el fin de semana',e:'Es una oportunidad de volver a trabajar juntos.',pr:68,
+    ok:{txt:'Cumplimos el plazo. Dos personas del sector me han pedido el CV y una me ha ofrecido una entrevista.',red:9,rep:6,energy:-9,xp:5},
+    ko:{txt:'Perdí el fin de semana y el proyecto se cayó. Nos quedó un grupo de WhatsApp que ahora solo sirve para felicitarnos la Navidad.',energy:-13,red:2}},
+    {t:'Recomendar a alguien de tu equipo',e:'Te quedas al margen y le abres una puerta a otra persona.',pr:100,
+    ok:{txt:'Presenté a dos personas y me fui de excursión. Han empezado a colaborar y yo vuelvo con las pilas cargadas.',energy:7,red:3}}]},
+ {id:'projectDeal',k:'Oferta de compra',w:5,once:true,cond:()=>G.side&&G.side.subs>=600&&G.club.id!=='own',
+  h:()=> 'Te ofrecen 90k€ por '+G.side.n,
+  p:'Quieren los derechos y tu silencio durante dos años. Si vendes, te despides del proyecto y de sus futuros ingresos.',
+  o:[{t:'Firmar y cerrar esta etapa',e:'Cobras ahora y recuperas los fines de semana.',pr:100,
+    ok:{txt:'Vendí el proyecto por 90k€. El primer sábado libre me desperté a las siete para mirar las métricas de otra persona.',money:90,sideKill:true,energy:18,rep:4}},
+    {t:'Doblar la apuesta',e:'Contratas ayuda para llegar al doble de gente.',pr:54,
+    ok:{txt:'Rechacé la oferta y doblamos la comunidad. Ahora entiendo por qué tenían tanta prisa por firmar.',sideMul:2,rep:9,energy:-8},
+    ko:{txt:'La oferta caducó. Nuestro competidor lanzó una versión gratis y nos quedamos con un tercio de la comunidad.',sideMul:.33,rep:-4,energy:-12}}]},
  {id:'layoff',k:'Reestructuración',w:2,cond:()=>['bigtech','corp'].includes(G.club.type)&&roll(24),
   h:()=>G.club.n+' anuncia despidos: el 15% de tu organización',
   p:'El email llega un miércoles a las 8:04. "Decisión difícil". "De cara al futuro".',
@@ -1242,7 +1576,7 @@ const EVENTS=[
       ok:{txt:'Número 1 de Latent Weekly enviado a 40 personas, 38 de ellas familia. Todo imperio empieza así.',side:{n:'Latent Weekly',type:'news',subs:40,unit:'suscriptores'},tag:'SIDE PROJECT',tagCls:'b'}},
      {t:'Dormir es mejor proyecto',e:'La opción secretamente correcta',pr:100,
       ok:{txt:'He decidido no montar nada este año. Elegir vida también es una estrategia.',energy:8}}]},
- {id:'side_copy',k:'Fuera de horario',w:1,once:true,cond:()=>G.side&&G.side.subs>800,
+ {id:'side_copy',k:'Fuera de horario',w:1,once:true,cond:()=>G.club.id!=='own'&&G.side&&G.side.subs>800,
   h:'Alguien clona tu side project con mejor marketing',
   p:'Misma idea, landing más bonita, y un hilo de lanzamiento escrito por un dios del growth.',
   o:[{t:'Competir: doblar la apuesta',e:'Tu ventaja es que te importa',pr:55,
@@ -1286,7 +1620,7 @@ const EVENTS=[
      {t:'Aceptar, ¿qué puede salir mal?',e:'Los tokens podrían valer algo',pr:15,
       ok:{txt:'Contra todo pronóstico: el token listó y vendí arriba. No se lo contéis a nadie serio.',money:120,rep:-5},
       ko:{txt:'Rug pull. Mi nombre en el whitepaper. Me esperan años explicándolo en entrevistas.',rep:-14,energy:-10,scandal:true,tag:'DESASTRE',tagCls:'r'}}]},
- {id:'cofound',k:'La llamada',w:1,once:true,cond:()=>G.age>=28&&G.red>=35,
+ {id:'cofound',k:'La llamada',w:1,once:true,cond:()=>G.age>=28&&G.red>=35&&G.club.id!=='own',
   h:'Tu antigua jefa monta startup y te quiere de cofundador técnico',
   p:'10% de equity, sueldo a la mitad, y "esto es una vez en la vida". Estadísticamente, son unas tres.',
   o:[{t:'Saltar',e:'La apuesta grande',pr:38,
@@ -1388,38 +1722,31 @@ function plotTwist(){
 function queueEvent(){
   const pool=[];
   EVENTS.forEach(e=>{
-    if(e.once&&G.used[e.id])return;
+    if(G.used[e.id]&&(e.once||G.turns-G.used[e.id]<5))return;
+    if(G.club.id==='own'&&['promo_cycle','mgmt','credit','fire_someone','pip','mgr_toxic'].includes(e.id))return;
     if(e.cond&&!e.cond())return;
     for(let i=0;i<(e.w||1);i++)pool.push(e);
   });
   if(!pool.length)return;
   const ev=pick(pool);
-  G.used[ev.id]=true;G.pendingEvent=ev;
+  G.used[ev.id]=G.turns;G.pendingEvent=ev;
 }
-function renderPending(){
-  if(G.pendingEvent)return renderEvent();
-}
-
 /* decisión como encuesta */
 function renderEvent(){
   const ev=G.pendingEvent;
   const eventTitle=typeof ev.h==='function'?ev.h():ev.h,eventCopy=typeof ev.p==='function'?ev.p():ev.p;
   document.getElementById('controls').innerHTML=`
   <div class="eventcard poll">
-    <span class="eventeyebrow">⚡ Ciclo ${G.turns+1} de ${GAME_TURNS} · ${G.year+1}–${G.year+TURN_YEARS} · 2 años</span>
-    <div class="phd2">
-      <div class="pav sq" style="background:${AUTHORS.sys.col}">${AUTHORS.sys.ini}</div>
-      <div class="pwho"><div class="n">${AUTHORS.sys.n}</div>
-      <div class="h">${ev.k} · decisión de carrera</div><div class="t">${G.age} años · ${G.year}</div></div>
-    </div>
-    <div class="ptxt"><b>${eventTitle}</b>\n${eventCopy}</div>
+    <div class="careerhead"><span class="eyebrow">⚡ ${ev.k} · ${G.age} años</span>
+      <h2>${eventTitle}</h2></div>
+    <p>${eventCopy}</p>
     <div class="pollopts">${ev.o.map((o,i)=>`
       <button class="pollopt" data-e="${i}">
         <span class="in"><span><b>${o.t}</b><em>${o.e}</em></span>
         <span class="choice-arrow">→</span></span>
       </button>`).join('')}
     </div>
-    <div class="pollnote">Esta elección sustituye a las ofertas del ciclo y hace avanzar dos años. Las consecuencias se revelan después.</div>
+    <div class="pollnote">Este dilema decide tus próximos dos años.</div>
   </div>`;
   document.getElementById('controls').onclick=e=>{
     const b=e.target.closest('[data-e]');if(!b)return;
@@ -1427,13 +1754,15 @@ function renderEvent(){
   };
 }
 function resolveEvent(o){
-  G.cycleStart={year:G.year,tec:G.tec,followers:G.followers,energy:G.energy};
-  G.collectingCycle=true;G.cycleNotes=[];G.routes=null;
-  const win=roll(o.pr);
+  const ev=G.pendingEvent;
+  if(!ev||!ev.o.includes(o))return;
+  beginCycle({id:'event',kind:ev.k,t:o.t},ev.o.indexOf(o));
+  const win=resolveChance(o.pr);
   const r=win?o.ok:(o.ko||o.ok);
-  const eventName=G.pendingEvent?.k||'Evento de carrera';
-  G.lastRoute={id:'event',kind:'Evento · '+eventName,t:o.t};
-  const eventLead=`<b>Elegí: ${o.t}.</b>\n${r.txt}${oddsLine(o.pr,win)}`;
+  G.lastRoute.title=typeof ev.h==="function"?ev.h():ev.h;
+  G.lastRoute.outcome=r.txt;
+  G.lastRoute.result=r.tag||(r.layoff?'Cambio de empresa':r.quit?'Trabajo por cuenta propia':win?'Sale bien':'Se complica');
+  const eventLead=r.txt;
   if(r.tec)G.tec=clamp(G.tec+r.tec,10,99);
   if(r.energy)G.energy=clamp(G.energy+r.energy,0,100);
   if(r.rep)G.rep=clamp(G.rep+r.rep,0,100);
@@ -1449,7 +1778,7 @@ function resolveEvent(o){
   if(r.vest){G.vested+=r.vest;G.hitos.push('Exit de startup ('+G.year+')');G.exits++;}
   if(r.book)G.hitos.push('Libro de referencia ('+G.year+')');
   if(r.mgmt){G.mgmt=true;G.hitos.push('Cambio a vía de gestión ('+G.year+')');}
-  if(r.side)G.side=r.side;
+  if(r.side)G.side={...r.side};
   if(r.sideMul&&G.side)G.side.subs=Math.round(G.side.subs*r.sideMul);
   if(r.sideSell&&G.side){G.vested+=Math.round(G.side.subs/8);G.hitos.push('Side project vendido ('+G.year+')');G.side=null;}
   if(r.sideKill)G.side=null;
@@ -1476,14 +1805,13 @@ function resolveEvent(o){
       xpStart(ownName);
       transition='Nueva etapa: convierto <b>'+ownName+'</b> en mi trabajo.';
     }
+    G.lastRoute.outcome+=' '+concise(transition);
     const eventPost=eventLead+'\n\n'+transition;
-    G.cycleEvent=`${eventName} · Elegiste ${o.t}. ${concise(r.txt,145)} ${concise(transition,90)}`;
     post({author:AUTHORS.me,tag:'EVENTO · '+tag,tagCls,text:eventPost});
-    G.pendingEvent=null;playYear();return;
+    G.pendingEvent=null;playCycle();return;
   }
-  G.cycleEvent=`${eventName} · Elegiste ${o.t}. ${concise(r.txt,160)}`;
   post({author:AUTHORS.me,tag:'EVENTO · '+tag,tagCls,text:eventLead});
-  G.pendingEvent=null;playYear();
+  G.pendingEvent=null;playCycle();
 }
 
 /* compensación estimada para los proyectos disponibles */
@@ -1525,7 +1853,7 @@ function buildShareCard({arch,score,url}){
   x.fillStyle='#FFFFFF';x.font='900 58px Inter, Arial';x.fillText('THE LADDER',72,100);
   x.fillStyle='#FFCF66';x.font='700 24px Inter, Arial';x.fillText('SUBE. DECIDE. SOBREVIVE.',75,145);
   x.textAlign='center';x.font='110px Arial';x.fillText(arch.ic,540,340);
-  x.fillStyle='#FFFFFF';x.font='900 64px Inter, Arial';x.fillText(arch.n,540,430);
+  x.fillStyle='#FFFFFF';x.font='900 64px Inter, Arial';x.fillText(arch.n,540,430,980);
   x.fillStyle='#FFCF66';x.font='900 170px Inter, Arial';x.fillText(String(score),540,640);
   x.fillStyle='#FFFFFF';x.font='800 26px Inter, Arial';x.fillText('PUNTOS',540,685);
   const stats=[[fmtK(G.followers),'SEGUIDORES'],[G.maxComp+'k€','COMP. MÁXIMA'],[String(G.layoffs),'DESPIDOS']];
@@ -1538,26 +1866,17 @@ function buildShareCard({arch,score,url}){
 /* ═════════ TARJETA FINAL ═════════ */
 function finalCard(){
   G.retired=true;
-  const L=LEVELS[G.levelIdx],sideBonus=G.side?Math.min(25,G.side.subs/400):0;
-  const score=Math.round(G.tec*.8+G.rep*1.1+G.red*.5+G.levelIdx*14+G.exits*35+G.talks*2
-    +Math.min(30,G.vested/40)+Math.min(35,Math.log10(G.followers+1)*8)+sideBonus-G.scandals*28-G.burnouts*10);
-  let legado;
-  if(G.scandals>0&&G.rep<40)legado='La historia que se cuenta en los offsites';
-  else if(G.side&&G.side.subs>8000)legado='El imperio que empezó un domingo';
-  else if(G.exits>0&&score>=200)legado='Libertad financiera con opiniones';
-  else if(G.mgmt&&G.levelIdx>=8)legado='La silla desde la que se decide';
-  else if(G.levelIdx>=8)legado='Leyenda de la vía técnica';
-  else if(score>=230)legado='Referente del sector';
-  else if(G.track.id==='res'&&G.hindex>=25)legado='Eminencia citada y querida';
-  else if(score>=160)legado='Carrera de las que se estudian';
-  else if(G.burnouts>=2)legado='Brillante, a un coste que nadie vio';
-  else if(score>=110)legado='Profesional sólido, vida entera';
-  else legado='Un CV honesto en un sector ruidoso';
-
+  window.scrollTo(0,0);
+  try{if(savedGame()?.seed===RUN_SEED)localStorage.removeItem(SAVE_KEY)}catch{}
+  document.getElementById('nav').innerHTML='<button class="restart">'+icon('home')+' Inicio</button>';
+  document.querySelector('.restart').onclick=()=>location.assign(location.href.split(/[?#]/)[0]);
+  const L=LEVELS[G.levelIdx],score=playerScore();
+  const lastPost=document.querySelector('#feed .post');
+  const bestMove=G.seasons.reduce((best,s)=>s.points>best.points?s:best);
   const arch=careerArchetype(score),shareUrl=challengeLink(score);
-  const cohort=[{n:G.name,ini:G.ini,col:'#6C4DFF',club:G.club.n,score,me:true},...G.rivals].sort((a,b)=>b.score-a.score);
+  const cohort=cohortTable();
   const cohortRank=cohort.findIndex(r=>r.me)+1,wonTrophies=computeTrophies().filter(t=>t.earned);
-  const targetLine=TARGET_SCORE?(score>TARGET_SCORE?`Superaste el reto por <b>${score-TARGET_SCORE} puntos</b>.`:score===TARGET_SCORE?'<b>Empate exacto.</b> Ni un punto de margen.':`Te faltaron <b>${TARGET_SCORE-score} puntos</b> para superar el reto.`):'';
+  const targetLine=TARGET_SCORE?(score>TARGET_SCORE?`Superaste el reto por <b>${score-TARGET_SCORE} puntos</b>.`:score===TARGET_SCORE?'<b>Empate exacto.</b> Ni un punto de margen.':`Te faltaron <b>${TARGET_SCORE-score+1} puntos</b> para superar el reto.`):'';
   const shareText=`Me salió ${arch.ic} ${arch.n} con ${score} puntos, ${fmtK(G.followers)} seguidores y el puesto ${cohortRank}/4 de mi promoción en THE LADDER. ¿Puedes superar mi carrera?`;
   const share=shareText+(shareUrl?'\n'+shareUrl:'');
   let previousBest=0;try{previousBest=Number(localStorage.getItem('the-ladder-best')||localStorage.getItem('open2work-best'))||0;}catch(err){}
@@ -1568,9 +1887,9 @@ function finalCard(){
   <div class="cvfinal">
     <div class="post legadopost" style="border-left:4px solid var(--blue)">
       <div class="phd2">
-        <div class="pav" style="background:linear-gradient(135deg,#7D63FF,#4326C7)">${G.ini}</div>
-        <div class="pwho"><div class="n">${G.name} <small>· ${G.age>=66?'Jubilación':'Fin de carrera'}</small></div>
-        <div class="h">${L.lvl} · ${levelName()} — ${G.track.n}</div><div class="t">Resultado final · semilla ${RUN_SEED}</div></div>
+        <div class="pav" style="background:linear-gradient(135deg,#7D63FF,#4326C7)">${escapeHtml(G.ini)}</div>
+        <div class="pwho"><div class="n">${escapeHtml(G.name)} <small>· ${G.age>=66?'Jubilación':'Fin de carrera'}</small></div>
+        <div class="h">${L.lvl} · ${levelName()} — ${G.track.n}</div><div class="t">${G.age} años · ${C.era}–${G.year}</div></div>
       </div>
       <div class="archetype"><em>${arch.ic}</em><b>${arch.n}</b><span>${arch.d}</span></div>
       <div class="scoreline"><b class="num">${score}</b><span>puntos</span><div class="record">${isRecord?'🏆 Nuevo récord personal':'Récord personal: '+best}</div></div>
@@ -1580,9 +1899,15 @@ function finalCard(){
         <div class="viralstat"><b>${G.maxComp}k€</b><span>Comp. máxima</span></div>
         <div class="viralstat"><b>${G.layoffs}</b><span>Despidos</span></div>
       </div>
-      <div class="legadoline" style="text-align:center">«${legado}»</div>
+      <div class="shareactions">
+        <button class="btn" id="share">${shareUrl?'Retar a alguien':'Compartir resultado'}</button>
+        <button class="btn sec" id="download">Guardar tarjeta</button>
+        <button class="btn sec" id="same">Repetir partida</button><button class="btn sec" id="again">Nueva vida</button>
+      </div>
+      <div class="bestmove"><b>Tu mejor ciclo · ${signed(bestMove.points)} puntos</b><br>${bestMove.route} · ${bestMove.from}–${bestMove.to}</div>
+      <div class="last-edition"><div id="recap"></div><div id="feed"></div></div>
       <section class="final-trophies"><h3>🏆 Vitrina · ${wonTrophies.length}/${computeTrophies().length}</h3><div class="final-trophy-grid">${computeTrophies().map(t=>`<div class="final-trophy ${t.earned?'':'locked'}"><em>${t.earned?t.ic:'?'}</em><b>${t.earned?t.n:t.secret?'Secreto':'Bloqueado'}</b></div>`).join('')}</div></section>
-      <section class="final-rivals"><h3>Tu promoción al final</h3>${cohort.map((r,i)=>`<div class="final-rival"><span class="rival-avatar" style="background:${r.col}">${r.ini}</span><span><b>${i+1}. ${r.n}${r.me?' · TÚ':''}</b><br>${r.club}</span><b>${r.score} pts</b></div>`).join('')}</section>
+      <section class="final-rivals"><h3>Tu promoción al final</h3>${cohort.map((r,i)=>`<div class="final-rival"><span class="rival-avatar" style="background:${r.col}">${escapeHtml(r.ini)}</span><span><b>${i+1}. ${escapeHtml(r.n)}${r.me?' · TÚ':''}</b><br>${r.club}</span><b>${r.score} pts</b></div>`).join('')}</section>
       <details class="result-more"><summary>Ver carrera completa</summary>
         <div class="cvgrid">
           <div><span>Edad final</span><b>${G.age}</b></div><div><span>Energía</span><b>${Math.round(G.energy)}</b></div>
@@ -1595,37 +1920,49 @@ function finalCard(){
         <div class="hitolist">${G.hitos.length?G.hitos.slice(-5).map(h=>'· '+h).join('<br>'):'· Sin hitos con titular.'}<br><span style="color:var(--dim2)">${G.clubs.join(' → ')}</span></div>
       </details>
     </div>
-    <div class="sharebox"><div class="shareactions">
-      <button class="btn" id="share" data-url="${shareUrl}">Retar a alguien</button><button class="btn sec" id="same">Repetir semilla</button><button class="btn sec" id="again">Nueva vida</button>
-    </div></div>
+    <section class="history card"><h3>Tus decisiones <small>${G.turns} ciclos</small></h3>${historyRows()}</section>
   </div>`;
-
-  const cardPromise=buildShareCard({arch,score,url:shareUrl});
+  renderRecap();
+  document.getElementById('feed').append(lastPost);
+  const cardPromise=buildShareCard({arch,score,url:shareUrl}).catch(()=>null);
+  const download=async()=>{
+    const card=await cardPromise;
+    if(!card)return dialog('Tarjeta no disponible','<p>Tu navegador no pudo crear la imagen. Puedes compartir el resultado como texto.</p>');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(card);a.download=card.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  };
+  document.getElementById('download').onclick=download;
   document.getElementById('share').onclick=async()=>{
     const btn=document.getElementById('share');
-    try{
-      const card=await cardPromise;
-      if(navigator.share){
-        const payload={title:'THE LADDER',text:shareText};if(shareUrl)payload.url=shareUrl;
-        if(navigator.canShare&&navigator.canShare({files:[card]}))payload.files=[card];
+    if(navigator.share){
+      try{
+        const card=await cardPromise;
+        const payload={title:'THE LADDER',text:shareText};
+        if(shareUrl)payload.url=shareUrl;
+        if(card&&navigator.canShare?.({files:[card]}))payload.files=[card];
         await navigator.share(payload);
-      }else{
-        const a=document.createElement('a');a.href=URL.createObjectURL(card);a.download=card.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-        await navigator.clipboard.writeText(share);btn.textContent='¡Reto copiado!';
-      }
-    }catch(err){
-      if(err.name!=='AbortError')navigator.clipboard.writeText(share).then(()=>btn.textContent='¡Reto copiado!').catch(()=>{});
+        return;
+      }catch(err){if(err.name==='AbortError')return}
+    }
+    try{
+      await navigator.clipboard.writeText(share);
+      btn.textContent=shareUrl?'¡Reto copiado!':'¡Resultado copiado!';
+    }catch{
+      dialog('Copia tu resultado','<p>'+escapeHtml(share)+'</p>');
     }
   };
-  const replayProfile={name:G.name,track:C.track,style:C.style,era:C.era};
   document.getElementById('same').onclick=()=>{
-    sessionStorage.setItem('the-ladder-replay',JSON.stringify(replayProfile));
-    const next=new URL(location.href);next.search='';next.hash='';next.searchParams.set('seed',String(RUN_SEED));next.searchParams.set('era',String(C.era));next.searchParams.set('track',C.track);if(GAME_MODE==='weekly')next.searchParams.set('mode','weekly');location.assign(next.toString());
+    try{sessionStorage.setItem('the-ladder-replay',JSON.stringify({name:G.name,track:C.track,style:C.style,era:C.era}))}catch{}
+    const next=new URL(location.href);
+    next.search='';next.hash='';
+    next.searchParams.set('seed',String(RUN_SEED));next.searchParams.set('era',String(C.era));
+    next.searchParams.set('track',C.track);
+    if(TARGET_SCORE)next.searchParams.set('beat',String(TARGET_SCORE));
+    if(GAME_MODE==='weekly')next.searchParams.set('mode','weekly');
+    location.assign(next.toString());
   };
-  document.getElementById('again').onclick=()=>{
-    sessionStorage.setItem('the-ladder-replay',JSON.stringify(replayProfile));
-    const next=new URL(location.href);next.search='';next.hash='';next.searchParams.set('era',String(C.era));location.assign(next.toString());
-  };
+  document.getElementById('again').onclick=()=>location.assign(location.href.split(/[?#]/)[0]);
 }
 
 let replay=null;
