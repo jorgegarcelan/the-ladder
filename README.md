@@ -26,9 +26,16 @@ Al terminar recibes un arquetipo profesional, tu posición frente a la promoció
 | Elige entre tres caminos con probabilidades ocultas. | Simulamos dos años de carrera, mercado y vida profesional. | Recibes un resumen con jerga de LinkedIn y su traducción a lenguaje normal. |
 
 1. Escoge una época —**2016, 2020 o 2026**— y juega libremente o entra en el **reto semanal**.
-2. Crea tu perfil y elige un estilo: **Ambicioso, Técnico o Consistente**.
+2. Elige uno de seis avatares, una especialización y un estilo de carrera **Ambicioso, Técnico o Consistente**.
 3. Toma una decisión cada dos años. Los grandes dilemas sustituyen la decisión normal de ese ciclo.
-4. Llega a la jubilación, descubre tu resultado y comparte el reto: **¿puedes subir más alto?**
+4. Pulsa **Nivel** para ver cuánta experiencia te falta para ascender. En **Perfil** puedes consultar tus logros.
+5. Al jubilarte, compara tu evolución con la de tu promoción, descarga la tarjeta y reta a tus amigos.
+
+## Continuar o repetir
+
+El juego guarda una partida en curso en tu navegador. Usa **Continuar partida** para retomarla. Si prefieres empezar otra, el juego te pedirá confirmación antes de sustituirla.
+
+En **Mis carreras** (el trofeo en móvil) puedes repetir las últimas diez carreras distintas. El historial conserva tu mejor resultado para cada combinación de semilla y año de inicio. Al repetir, verás la diferencia de puntos frente a tu mejor intento a la misma edad.
 
 ## Qué hay dentro
 
@@ -47,7 +54,7 @@ No hay instalación, dependencias ni build:
 open index.html
 ```
 
-También puedes abrir `index.html` directamente en cualquier navegador. Funciona en móvil y escritorio.
+También puedes abrir `index.html` directamente en el navegador. Funciona en móvil y escritorio. Para compartir un enlace de reto que otra persona pueda abrir, juega desde una dirección web pública.
 
 ## Tecnología
 

@@ -387,6 +387,136 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:560px){.rival-grid{grid-template-columns:1fr}.final-trophy-grid{grid-template-columns:repeat(3,1fr)}}
+.portrait{width:100%;height:100%;display:block;border-radius:50%}
+.faces{display:flex;align-items:center;gap:12px}
+.faces button{display:grid;place-items:center;padding:3px;border:2px solid transparent;border-radius:50%;background:#fff;width:52px;aspect-ratio:1;position:relative}
+.faces button:hover{border-color:var(--line2)}
+.faces [aria-pressed=true]{border-color:var(--blue)}
+.faces [aria-pressed=true]:after{content:'✓';position:absolute;right:-2px;bottom:-2px;border-radius:50%;width:17px;line-height:17px;background:var(--blue);font-size:11px;color:white;font-weight:900;border:1px solid white}
+.preview-cover{position:relative;overflow:hidden;background:linear-gradient(115deg,#241845,#5637c8)}
+.preview-cover svg{position:absolute;height:100%;width:100%}
+.preview-cover span{position:absolute;top:15px;left:16px;letter-spacing:.13em;color:#e5ddff;font-weight:850;font-size:10px}
+.identity-avatar{position:relative}
+.identity-screen{padding:22px 0}
+.identity-head{margin-bottom:20px}
+.identity-layout{gap:22px}
+.identity-form{padding:20px 24px}
+.identity-form .fl{margin-bottom:10px}
+.identity-form .fl label{font-size:13px;font-weight:750;color:var(--brand-ink);text-transform:none;letter-spacing:0}
+.identity-form input{font-size:16px;background:#fcfbff;border-color:#ded9ee;padding:10px 12px;border-radius:10px}
+.setup-section+.setup-section{margin-top:16px;padding-top:16px}
+.setup-choice{position:relative;display:block;padding:13px;background:#fcfbff;border:1px solid var(--line);border-radius:13px}
+.setup-choice.sel{box-shadow:inset 0 0 0 .5px var(--blue);background:#f3f0ff}
+.setup-choice.sel:after{content:'✓';font-weight:800;position:absolute;top:12px;right:12px;color:#fff;background:var(--blue);font-size:12px;width:17px;text-align:center;border-radius:50%;line-height:17px}
+.setup-choice .si{display:flex;color:var(--blue2);margin-bottom:8px}
+.setup-choice b{font-size:14px}
+.setup-choice em{font-size:12px;line-height:1.35}
+.setup-heading{margin-bottom:9px}
+.setup-heading span{font-size:12px}
+.confirmbtn,.backbtn{border-radius:12px;padding:12px 20px}
+.confirmbtn{display:flex;align-items:center;gap:9px;justify-content:center}
+.backbtn{border-color:#d6d1e4}
+.profile-hint{font-size:13px;line-height:1.6;padding:14px 18px}
+.preview-stat{background:#f6f4ff;padding:11px 5px}
+.preview-stat b{font-size:17px}
+.preview-stat span{font-size:9px}
+.preview-meta,.preview-headline{font-size:13px}
+.preview-name{font-size:22px}
+.ico svg{width:25px;height:25px}
+.ico1{background:#edeaf6;color:#453c64}.ico2{color:#ab5c00}
+.gamebar{position:relative;box-shadow:0 6px 16px #2c1c4707}
+.gamebar:before{content:'';position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#6545f5 0%,#a692ff 70%,#ffc744 100%)}
+.gameinfo .pavatar{background:none}
+.quickstat.low strong{color:#b62242}
+.quickstat:last-child strong{color:#9e5400}
+.quickstat:nth-last-child(2) strong{color:#5331e5}
+.quickstat span{font-weight:550}
+#feed .pwho .n,#feed .ptxt{overflow-wrap:anywhere}
+#feed .pwho .n{font-size:15px}
+#feed .pwho .h{font-size:12px}
+#feed .preact{font-size:12px;color:#676079}
+#feed .translatebtn{display:flex;align-items:center;gap:5px}
+#feed .translatebtn:before{content:'⇄';font-size:18px;line-height:1}
+@media(min-width:851px) and (max-width:1020px){
+  .identity-layout{grid-template-columns:265px 1fr}
+  .setup-choice{padding:10px}
+}
+@media(max-width:850px){
+  .identity-head{margin-bottom:12px}
+  .identity-form{padding:14px}
+  .identity-screen{padding-top:12px}
+  .identity-layout{gap:12px}
+  .setup-choice{display:flex;align-items:center;gap:10px;padding:11px 33px 11px 11px}
+  .setup-choice .si{margin:0;width:22px;flex:0 0 22px}
+  .setup-choice.sel:after{top:calc(50% - 8px);right:10px}
+  .setup-heading span{font-size:10.5px}
+  .identity-actions{bottom:0;background:#fffffffa;margin:10px -8px -10px;padding:12px 8px 14px;border-radius:0;border-top:1px solid var(--line)}
+  .faces{gap:4px;justify-content:space-between}
+  .faces button{min-width:0;width:min(15%,53px);padding:2px}
+  .faces [aria-pressed=true]:after{width:14px;line-height:14px;font-size:10px}
+  .identity-head p{font-size:13px}
+  .identity-preview .preview-body{padding-top:10px;padding-bottom:10px}
+  .identity-preview .identity-avatar{top:11px}
+  .identity-preview .preview-name{font-size:18px}
+  .identity-avatar{margin:0}
+  .preview-meta{font-size:11px}
+  .ico svg{width:21px;height:21px}
+}
+.archive{display:flex;align-items:center;gap:7px;padding:8px 10px;border:none;border-radius:10px;background:transparent;color:#514961;font-size:14px;font-weight:650}
+.archive:hover{background:#eee9ff;color:var(--blue2)}
+.past-run{width:100%;display:grid;grid-template-columns:34px 1fr auto 18px;align-items:center;gap:10px;text-align:left;border:1px solid #e5e0f1;border-radius:12px;padding:11px 9px;background:#fff;margin:7px 0}
+.past-run:hover{border-color:var(--blue);background:#f8f6ff}
+.past-run span{min-width:0;overflow-wrap:anywhere}
+.past-run b,.past-run small{display:block}
+.past-run small{font-size:11px;color:var(--dim);margin-top:4px}
+.past-run strong,.past-run>svg:last-child{color:var(--blue2)}
+.comparison{border-top:1px solid #ffffff36;display:flex;align-items:center;gap:7px;color:#e8e4ff;font-size:12px;margin-top:12px;padding-top:10px}
+.comparison b{margin-left:auto;color:#ffcf66}
+.score-chart{padding:16px;margin-bottom:12px;border:1px solid var(--line);border-radius:16px}
+.score-chart h3{margin:0 0 8px;font-size:16px}
+.score-chart svg{display:block;width:100%;margin-top:8px}
+.legend,.axis{display:flex;gap:14px;font-size:12px;color:var(--dim)}
+.legend{flex-wrap:wrap;row-gap:6px}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:var(--blue);margin-right:6px;border-radius:50%}
+.legend span+span:before{background:#d98b0a}
+.axis{justify-content:space-between;font-size:11px}
+.score-chart p{font-size:13px;font-weight:700;color:var(--blue2);margin:7px 0 0}
+.cvfinal .last-edition .comparison{display:none}
+@media(max-width:850px){
+  .archive span{display:none}
+  .archive{padding:4px}
+  .archive svg{width:18px}
+  #nav{gap:9px}
+  .score-chart{margin-top:16px}
+  .legend,.comparison{font-size:11px}
+  .identity-actions{position:static}
+  .identity-preview .preview-stats{display:flex;gap:10px;margin:6px 0 0;padding:4px 0 0}
+  .preview-stat{display:flex;flex-direction:row-reverse;gap:4px;align-items:baseline;background:none;padding:0}
+  .preview-stat b,.preview-stat span{font-size:11px;text-transform:none;letter-spacing:0}
+  .identity-preview .identity-avatar{top:calc(50% - 27px)}
+}
+@media(max-width:370px){
+  .topbar .in,.onboarding .topbar .in{padding-left:12px;padding-right:12px}
+  .onboarding .brand-lockup .wordmark,.brand-lockup .wordmark{font-size:15px}
+  .identity-preview .preview-stats{gap:6px}
+  .preview-stat b,.preview-stat span{font-size:10px}
+  .identity-preview .preview-body{padding-right:7px;padding-left:68px}
+  .identity-preview .identity-avatar{width:45px;height:45px;left:11px;top:calc(50% - 22px)}
+  .past-run{grid-template-columns:1fr auto 18px}
+  .past-run .portrait{display:none}
+}
+.won{color:#ffdc84;font-weight:650;display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12px}
+.won svg{width:16px}
+.career-level{border:0;background:transparent;padding:0;border-left:1px solid var(--line);font-size:inherit;color:var(--blue2)}
+.career-level i{font-style:normal;font-size:.75em}
+.career-level:hover strong{text-decoration:underline}
+.levels{display:grid;gap:3px}
+.levels div{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:6px;border-radius:8px;padding:8px;background:#f7f6fb;font-size:13px}
+.levels div.current{background:var(--blue2);color:white}
+.levels span{font-weight:750}
+.levels small{font-variant-numeric:tabular-nums}
+dialog{max-height:90svh;overscroll-behavior:contain}
+@media(max-width:850px){.career-level{font-size:13px}.career-level i{display:none}.career-level strong{text-decoration:underline dotted;text-underline-offset:2px}}
 </style>
 </head>
 <body>
@@ -451,13 +581,13 @@ const LEVELS=[
  {t:'VP of AI',lvl:'L9',xp:292},{t:'Chief AI Officer',lvl:'L10',xp:348}];
 const MGMT_LEVELS=['','','','Engineering Manager','Senior EM','Director','Senior Director','Head of AI','VP of AI','Chief AI Officer'];
 const TRACKS=[
- {id:'res',ic:'🔬',n:'Investigación',d:'Papers, citas, h-index. La vía académico-industrial.'},
- {id:'ing',ic:'🧠',n:'Ingeniería ML',d:'Modelos en producción. Lo que de verdad escasea.'},
- {id:'pro',ic:'📈',n:'Producto IA',d:'Del modelo al usuario. Quien decide qué se construye.'}];
+ {id:'res',ic:'🔬',n:'Investigación',d:'Publica artículos y consigue que te citen.'},
+ {id:'ing',ic:'🧠',n:'Ingeniería ML',d:'Crea modelos y gana estrellas en GitHub.'},
+ {id:'pro',ic:'📈',n:'Producto IA',d:'Lanza productos y atrae clientes de pago.'}];
 const CAREER_STYLES=[
- {id:'amb',ic:'🔥',n:'Ambicioso',d:'Más visibilidad y contactos; también más desgaste.',tec:0,rep:3,red:3,energy:-4},
- {id:'tec',ic:'🧠',n:'Técnico',d:'Aprendes más rápido y dejas que el trabajo hable.',tec:3,rep:0,red:0,energy:-1},
- {id:'con',ic:'📊',n:'Consistente',d:'Menos fuegos artificiales, más energía para llegar lejos.',tec:0,rep:1,red:1,energy:5}];
+ {id:'amb',ic:'🔥',n:'Ambicioso',d:'Más contactos, menos energía.',tec:0,rep:3,red:3,energy:-4},
+ {id:'tec',ic:'🧠',n:'Técnico',d:'Empiezas con más técnica.',tec:3,rep:0,red:0,energy:-1},
+ {id:'con',ic:'📊',n:'Consistente',d:'Energía al máximo desde el inicio.',tec:0,rep:1,red:1,energy:5}];
 const ERAS=[
  {id:'2016',n:'2016',label:'Deep learning',d:'Startups, oficinas y promesas de disrupción.',trend:'El deep learning entra en todos los pitch decks.'},
  {id:'2020',n:'2020',label:'Todo remoto',d:'Videollamadas, rondas enormes y oficinas vacías.',trend:'El trabajo remoto deja de ser un beneficio y se convierte en infraestructura.'},
@@ -549,16 +679,20 @@ function availableEmployers(year=G.year){
   return EMPLEADORES.filter(e=>(e.since||0)<=year);
 }
 function computeTrophies(){
-  const counts=G.seasons.reduce((acc,s)=>(acc[s.club]=(acc[s.club]||0)+1,acc),{});
-  const longest=Math.max(0,...Object.values(counts));
+  let longest=0,streak=0,previous='';
+  for(const s of G.seasons){
+    streak=s.club===TRAINING.n?0:s.club===previous?streak+1:1;
+    previous=s.club;
+    longest=Math.max(longest,streak);
+  }
   const workedTypes=new Set(G.clubs.map(n=>EMPLEADORES.find(e=>e.n===n)?.type).filter(Boolean));
   return [
     {ic:'🟠',n:'Vuelta al mercado',d:'Sobreviviste a un despido.',earned:G.layoffs>0},
     {ic:'🦄',n:'Unicornio accidental',d:'Cobraste un exit.',earned:G.exits>0},
     {ic:'📣',n:'El algoritmo te conoce',d:'Superaste 10.000 seguidores.',earned:G.peakFollowers>=10000},
-    {ic:'⚡',n:'Constructor de domingo',d:'Tu proyecto propio superó 2.000 usuarios.',earned:!!(G.side&&G.side.subs>=2000)},
-    {ic:'🧠',n:'Sin cambiar de vía',d:'Llegaste a L8 por la ruta técnica.',earned:!G.mgmt&&G.levelIdx>=7},
-    {ic:'👔',n:'Dueño del organigrama',d:'Llegaste a L8 por gestión.',earned:G.mgmt&&G.levelIdx>=7},
+    {ic:'⚡',n:'Constructor de domingo',d:'Tu proyecto llegó a 2.000 clientes, lectores o estrellas.',earned:G.seasons.some(s=>s.audience>=2000)},
+    {ic:'🧠',n:'Sin cambiar de vía',d:'Llegaste a L8 por la ruta técnica.',earned:G.seasons.some(s=>!s.management&&s.levelIndex>=7)},
+    {ic:'👔',n:'Dueño del organigrama',d:'Llegaste a L8 por gestión.',earned:G.seasons.some(s=>s.management&&s.levelIndex>=7)},
     {ic:'🏛️',n:'Frontier club',d:'Trabajaste en un laboratorio frontier.',earned:workedTypes.has('frontier')},
     {ic:'🪑',n:'La silla es tuya',d:'Aguantaste diez años en una organización.',earned:longest>=5},
     {ic:'💰',n:'Equity de verdad',d:'Convertiste 500k€ de papel en dinero.',earned:G.vested>=500},
@@ -725,7 +859,7 @@ function post({author,tag,tagCls,text,big,mute,summary,summaryDelta=0,normalText
   d.className='post'+(big?' legadopost':'');
   d.innerHTML=`
     <div class="phd2">
-      <div class="pav ${a.sq?'sq':''} ${own&&G.otw?'otw':''}" style="background:${a.col}">${escapeHtml(a.ini)}</div>
+      <div class="pav ${a.sq?'sq':''} ${own&&G.otw?'otw':''}" style="background:${a.col}">${own?portrait(C.avatar):escapeHtml(a.ini)}</div>
       <div class="pwho">
         <div class="n">${escapeHtml(a.n)} <small>· ${a===AUTHORS.news||a===AUTHORS.sys?'Siguiendo':'1.º'}</small></div>
         <div class="h">${a.h}</div>
@@ -786,6 +920,7 @@ function ambientPost(){
 const requestedTrack=START_PARAMS.get('track');
 const requestedEra=START_PARAMS.get('era');
 let C={
+  avatar:0,
   track:TRACKS.some(t=>t.id===requestedTrack)?requestedTrack:'ing',
   style:'tec',
   form:null,
@@ -795,6 +930,7 @@ let C={
 
 function startCareer(){
   choices=[];C.form=null;navigation(true);
+  previousRun=readArchive().find(sameScenario)||null;
   rngState=RUN_SEED;
   document.body.classList.remove('onboarding');
   document.getElementById('wrap').classList.remove('creating');
@@ -824,7 +960,65 @@ function clearForCreation(){
   document.getElementById('careerlog').innerHTML='';
 }
 
+// Retratos vectoriales compartidos entre el perfil, las publicaciones y la clasificación.
+const portraits=[
+  ['Álex','#ffcf66','#ffaf80','#241a3e','#6b4eff'],
+  ['Luna','#c7b9ff','#a65d42','#271628','#ffbd32'],
+  ['Dani','#bcdfff','#f6bc89','#b44a30','#4541aa'],
+  ['Sol','#ffcdc4','#ffcb9c','#4d2856','#ec5d47'],
+  ['Leo','#b4c6ff','#844733','#241933','#ffad2e'],
+  ['Mar','#ffe4a8','#d99063','#2d2545','#7750ff']
+];
+const portraitId=n=>Number.isInteger(n)&&portraits[n]?n:0;
+function portrait(index){
+  const i=portraitId(index),[,bg,skin,hair,shirt]=portraits[i];
+  const hairstyles=[
+    'M16 33Q8 23 14 18Q12 10 23 11Q29 3 35 9Q47 5 48 13Q58 21 47 28L44 20Q35 25 22 22L19 34Z',
+    'M13 31C4 27 5 15 13 14Q14 5 23 8Q28 0 36 6Q45 3 48 12Q58 11 56 24L52 35Q45 33 42 21Q37 27 25 25L27 20Q17 23 18 32Z',
+    'M16 33Q10 19 18 14L15 10L24 11Q34 3 43 12L49 10Q53 19 46 23Q35 26 21 21L19 33Z',
+    'M14 30Q12 6 32 8Q50 7 50 31L45 31Q43 24 38 18Q32 26 19 28L18 33Z',
+    'M15 31L13 19Q14 9 23 10Q24 6 31 8Q38 5 42 10Q49 8 50 20L47 32L44 30L43 22Q32 19 21 22L19 32Z',
+    'M15 34Q7 17 20 12Q31 3 42 13Q55 13 48 32L44 29L39 21Q29 25 21 21L19 33Z'
+  ];
+  return `<svg class="portrait" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <rect width="64" height="64" fill="${bg}"/>
+    <g stroke="#281d40" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      ${i===1?'<path fill="'+hair+'" d="M13 23Q0 30 9 39Q-2 48 14 53H51Q64 48 55 38Q64 32 51 21Z"/>':''}
+      ${i===3?'<path fill="'+hair+'" d="M13 22L9 48Q24 56 54 48L50 22Z"/>':''}
+      ${i===5?'<circle cx="31" cy="12" r="10" fill="'+hair+'"/>':''}
+      <path d="M7 67Q8 50 27 49H37Q56 50 57 67" fill="${shirt}"/>
+      <path d="M26 40V50Q32 59 38 50V40" fill="${skin}"/>
+      <path d="M17 29C9 26 10 37 18 37Q21 48 32 48Q45 47 46 37C54 37 55 26 47 29V21L33 13L17 19Z" fill="${skin}"/>
+      <path fill="${hair}" d="${hairstyles[i]}"/>
+      <path d="M24 28l4-1m8 0 4 1m-15 4v2m14-2v2m-11 6q4 4 8-1"/>
+      ${i===2||i===5?'<g stroke-width="1.9"><circle cx="25" cy="33" r="6"/><circle cx="39" cy="33" r="6"/><path d="M31 33h2"/></g>':''}
+      ${i===0||i===4?'<path fill="white" d="M24 49L32 54L26 59L20 50ZM40 49L32 54L38 59L44 50Z"/>':'<path d="M22 51Q32 64 42 51" stroke="#fff"/>'}
+    </g></svg>`;
+}
+function rivalPortrait(r){
+  if(r.me)return portrait(C.avatar);
+  const available=[1,4,3,2,5,0].filter(i=>i!==C.avatar);
+  return portrait(available[RIVAL_PROFILES.findIndex(p=>p.ini===r.ini)]);
+}
+
 const icons={
+  trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0ZM7 6H3q0 6 5 6m9-6h4q0 6-5 6m-4 2v5m-4 1h8"/>',
+  res:'<path d="M9 3h6m-5 0v7l-6 9q-.6 2 2 2h12q2.6 0 2-2l-6-9V3M8 14h8m-7 3h.1m3 1h.1"/>',
+  ing:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
+  pro:'<path d="M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M8 5l9 5"/>',
+  amb:'<path d="M3 17l7-7 4 4 7-9m-7 0h7v7"/>',
+  tec:'<path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
+  con:'<path d="M12 2l9 4v6q-1 6-9 10-8-4-9-10V6Zm-4 9 3 3 5-5"/>',
+  school:'<path d="M2 8l10-6 10 6ZM3 21h18M4 18h16M6 11v5m6-5v5m6-5v5"/>',
+  cap:'<path d="M2 9l10-5 10 5-10 5ZM6 12v5q6 5 12 0v-5m4-3v7"/>',
+  jump:'<path d="M4 20 20 4M7 4h13v13"/>',
+  stay:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4q0-1 1-1h6q1 0 1 1v3M3 12q9 3 18 0m-9-1v4"/>',
+  build:'<path d="M13 2 4 14h7l-1 8 10-12h-8Z"/>',
+  recover:'<path d="M12 21C-8 9 6-2 12 7c6-9 20 2 0 14ZM6 12h3l2-2 2 5 2-3h3"/>',
+  mentor:'<path d="M12 21V10m0 7Q0 17 2 6q10 0 10 11Zm0-4Q10 1 22 3q0 10-10 10ZM7 21h10"/>',
+  chart:'<path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  again:'<path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>',
   help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12 12 14m0 3v.1"/>',
   arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-8 7h1m3 0h1m3 0h1m-9 3h1m3 0h1"/>',
@@ -833,6 +1027,10 @@ const icons={
   down:'<path d="M6 9l6 6 6-6"/>'
 };
 const icon=k=>'<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>';
+function optionIcon(route){
+  if(route.id==='formation')return icon(['school','cap','ing'][route.form]);
+  return icon(({stableJob:'stay',founder:'build',specialize:G.track.id})[route.id]||route.id);
+}
 function dialog(title,content,confirm='',action){
   const box=document.getElementById('modal');
   box.innerHTML='<h2 id="modalTitle">'+title+'</h2>'+content+
@@ -845,8 +1043,10 @@ function dialog(title,content,confirm='',action){
 }
 function navigation(playing=false){
   const nav=document.getElementById('nav');
-  nav.innerHTML=(playing?'<button class="restart" aria-label="Volver al inicio">'+icon('home')+'<span>Inicio</span></button>':'')+
+  nav.innerHTML=(playing?'<button class="restart" aria-label="Volver al inicio">'+icon('home')+'<span>Inicio</span></button>':
+    '<button class="archive" aria-label="Mis carreras">'+icon('trophy')+'<span>Mis carreras</span></button>')+
     '<button class="help">'+icon('help')+'Cómo jugar</button>';
+  if(!playing)nav.querySelector('.archive').onclick=showArchive;
   nav.querySelector('.help').onclick=()=>dialog('Cómo jugar',
     '<p><b>De los 18 a los 66 años.</b> Elige dónde formarte y toma una decisión cada dos años. A veces recibirás un dilema en vez de ofertas.</p>'+
     '<p><b>Lee la letra pequeña.</b> El sueldo, el equipo y tu energía importan. Las probabilidades se revelan después de elegir. Si te quedas sin energía, pierdes impulso y necesitas recuperarte.</p>'+
@@ -856,6 +1056,81 @@ function navigation(playing=false){
     '<p>'+(savedGame()?'Puedes continuar desde este ciclo en este navegador.':'Esta partida no se ha podido guardar. Si sales, perderás el progreso.')+'</p>',
     'Ir al inicio',()=>location.assign(location.href.split(/[?#]/)[0]));
 }
+// Solo se guarda el mejor resultado por escenario, sin nombres ni datos de contacto.
+const ARCHIVE_KEY='the-ladder-scores-v1';
+function readArchive(){
+  try{
+    const rows=JSON.parse(localStorage.getItem(ARCHIVE_KEY));
+    if(Array.isArray(rows))return rows.filter(r=>r&&Number.isInteger(r.seed)&&r.seed>0&&r.seed<=4294967295&&
+      ERAS.some(e=>e.id===r.era)&&TRACKS.some(t=>t.id===r.track)&&CAREER_STYLES.some(s=>s.id===r.style)&&
+      Number.isInteger(r.rank)&&r.rank>=1&&r.rank<=4&&typeof r.archetype==='string'&&
+      Array.isArray(r.points)&&r.points.length>0&&r.points.length<=GAME_TURNS&&r.points.every(Number.isSafeInteger)).slice(0,10);
+  }catch{}
+  return [];
+}
+const sameScenario=row=>row.seed===RUN_SEED&&row.era===C.era;
+let previousRun=null;
+function rememberResult(rank,archetype){
+  const archive=readArchive();
+  const current={seed:RUN_SEED,era:C.era,track:C.track,style:C.style,avatar:C.avatar,rank,
+    weekly:GAME_MODE==='weekly',archetype,points:G.seasons.map(s=>s.score)};
+  const found=archive.find(sameScenario);
+  const best=found&&found.points.at(-1)>current.points.at(-1)?found:current;
+  try{localStorage.setItem(ARCHIVE_KEY,JSON.stringify([best,...archive.filter(r=>!sameScenario(r))].slice(0,10)))}catch{}
+}
+function showArchive(){
+  const rows=readArchive();
+  dialog('Mis carreras',rows.length?
+    '<p>Tu mejor resultado en cada una de las últimas diez partidas distintas de este navegador. Repite una para intentar superarte.</p>'+
+    rows.map((r,i)=>`<button class="past-run" data-run="${i}">
+      ${portrait(r.avatar)}
+      <span><b>${escapeHtml(r.archetype)}</b><small>${r.era} · ${TRACKS.find(t=>t.id===r.track).n} · ${r.rank}.º</small></span>
+      <strong>${r.points.at(-1)} pts</strong>${icon('again')}</button>`).join(''):
+    '<p>Termina una carrera para guardar tu puntuación y volver a jugarla desde aquí.</p>');
+  const box=document.getElementById('modal');
+  box.querySelectorAll('[data-run]').forEach(btn=>btn.onclick=()=>{
+    const r=rows[Number(btn.dataset.run)];
+    box.close();
+    Object.assign(C,{era:r.era,track:r.track,style:r.style,avatar:portraitId(r.avatar)});
+    RUN_SEED=r.seed;
+    GAME_MODE=r.weekly?'weekly':'free';
+    TARGET_SCORE=0;
+    identityCreation();
+  });
+}
+function scoreComparison(){
+  const before=previousRun?.points[G.turns-1];
+  if(before===undefined)return '';
+  const gap=playerScore()-before;
+  return `<div class="comparison">${icon('chart')} Tu mejor intento a los ${G.age} años · ${before} pts <b>${gap?signed(gap):'Empate'}</b></div>`;
+}
+function scoreChart(){
+  const series=G.seasons.map(s=>s.score);
+  const benchmark=previousRun?previousRun.points.slice(0,G.turns):G.seasons.map(s=>s.leadingRival);
+  const ceiling=Math.max(...series,...benchmark,1);
+  const x=i=>8+(404*i/(series.length-1)),y=v=>108-96*v/ceiling;
+  const path=values=>values.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  const endpoint=series.at(-1);
+  const legend=previousRun?'Mejor intento':'Mejor rival de cada ciclo';
+  const diff=series[benchmark.length-1]-benchmark.at(-1);
+  return `<section class="score-chart">
+    <h3>Evolución de puntos</h3>
+    <div class="legend"><span>Tú · ${endpoint}</span><span>${legend} · ${benchmark.at(-1)}</span></div>
+    <svg viewBox="0 0 420 118" role="img" aria-label="Puntuación de los 20 a los ${G.age} años. Terminas con ${endpoint} puntos.">
+      <defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#8364ff" stop-opacity=".26"/><stop offset="1" stop-color="#8364ff" stop-opacity="0"/></linearGradient></defs>
+      <path d="M8 12H412M8 44H412M8 76H412M8 108H412" fill="none" stroke="#e8e3f2" stroke-dasharray="3 4"/>
+      <path d="${path(series)}V109H8Z" fill="url(#area)"/>
+      <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="${path(benchmark)}" stroke="#d98b0a" stroke-dasharray="4 6"/>
+        <path d="${path(series)}" stroke="#6545f5"/>
+      </g>
+      <circle cx="412" cy="${y(endpoint)}" r="5" fill="#6545f5" stroke="white" stroke-width="2"/>
+    </svg>
+    <div class="axis"><span>20 años</span><span>${G.age} años</span></div>
+    ${previousRun?'<p>'+(!diff?'Empatas con tu mejor intento.':signed(diff)+' puntos frente a tu mejor intento'+(benchmark.length!==G.turns?' a los '+(18+benchmark.length*2)+' años.':'.'))+'</p>':''}
+  </section>`;
+}
+
 const SAVE_KEY='the-ladder-run-v1';
 let choices=[],restoring=false;
 function savedGame(){
@@ -871,12 +1146,12 @@ function savedGame(){
 function saveGame(){
   if(restoring)return;
   try{
-    localStorage.setItem(SAVE_KEY,JSON.stringify({name:C.name,track:C.track,style:C.style,era:C.era,
+    localStorage.setItem(SAVE_KEY,JSON.stringify({name:C.name,avatar:C.avatar,track:C.track,style:C.style,era:C.era,
       seed:RUN_SEED,mode:GAME_MODE,target:TARGET_SCORE,choices}));
   }catch{}
 }
 function resumeGame(s){
-  Object.assign(C,{name:s.name.slice(0,18),track:s.track,style:s.style,era:s.era});
+  Object.assign(C,{name:s.name.slice(0,18),avatar:portraitId(s.avatar),track:s.track,style:s.style,era:s.era});
   GAME_MODE=s.mode;RUN_SEED=s.seed;TARGET_SCORE=Number(s.target)||0;
   restoring=true;
   try{
@@ -996,41 +1271,53 @@ function creation(){
 function identityCreation(){
   const previousName=document.getElementById('nm');if(previousName)C.name=previousName.value;
   clearForCreation();
-  const initials=(C.name.trim()||'A').slice(0,2).toUpperCase();
   const selectedTrack=TRACKS.find(t=>t.id===C.track)||TRACKS[1],selectedStyle=CAREER_STYLES.find(s=>s.id===C.style)||CAREER_STYLES[1];
   document.getElementById('controls').innerHTML=`<main class="identity-screen">
-    <header class="identity-head"><span>${GAME_MODE==='weekly'?'Reto '+WEEKLY_ID:GAME_MODE==='challenge'?'Reto recibido':'Carrera libre'} · ${eraInfo().n}</span><h1>¿Quién vas a ser?</h1><p>Configura el perfil que verá tu red. Las consecuencias empiezan después.</p></header>
+    <header class="identity-head"><span>${GAME_MODE==='weekly'?(RUN_SEED===WEEKLY_SEED?'Reto '+WEEKLY_ID:'Reto semanal'):GAME_MODE==='challenge'?'Reto recibido':readArchive().some(sameScenario)?'Repetir partida':'Carrera libre'} · ${eraInfo().n}</span><h1>¿Quién vas a ser?</h1><p>Elige cómo te verá tu red y con qué ventajas empiezas.</p></header>
     <div class="identity-layout">
-      <aside class="identity-preview"><div class="preview-cover"></div><div class="preview-body"><div class="identity-avatar" id="identityAvatar">${escapeHtml(initials)}</div>
+      <aside class="identity-preview"><div class="preview-cover"><span>THE LADDER</span><svg aria-hidden="true" viewBox="0 0 300 88" preserveAspectRatio="xMaxYMid slice"><circle cx="248" cy="27" r="22" fill="#ffbf34"/><path d="M75 88H136V68H174V48H212V28H252V8H300V88Z" fill="#bba9ff"/><path d="M121 88H165V77H203V57H241V37H281V17H300V88Z" fill="#8969ff"/><path d="M180 88H230V68H268V48H300V88Z" fill="#553acc"/></svg></div><div class="preview-body"><div class="identity-avatar" id="identityAvatar">${portrait(C.avatar)}</div>
         <div class="preview-name" id="previewName">${escapeHtml(C.name.trim()||'Alex')}</div><div class="preview-headline" id="previewHeadline">Aspirante a ${selectedTrack.n}</div><div class="preview-meta">18 años · ${eraInfo().n} · estilo <span id="previewStyle">${selectedStyle.n}</span></div>
         <div class="preview-stats"><div class="preview-stat"><b id="previewTec">${15+selectedStyle.tec}</b><span>Técnica</span></div><div class="preview-stat"><b id="previewRed">${4+selectedStyle.red}</b><span>Red</span></div><div class="preview-stat"><b id="previewEnergy">${Math.min(100,96+selectedStyle.energy)}</b><span>Energía</span></div></div>
       </div><div class="profile-hint"><b>Tu primer objetivo</b><br>Elige tu formación y consigue tu primer contrato. El resto de tu promoción también compite por subir.</div></aside>
       <section class="identity-form">
-        <div class="setup-section"><div class="setup-heading"><h2>Tu identidad</h2><span>Aparecerá en tus posts</span></div><div class="fl"><label for="nm">Nombre</label><input type="text" id="nm" placeholder="Alex" maxlength="18" value="${escapeHtml(C.name)}"></div><p class="identity-tip">Puedes usar un nombre real, uno inventado o dejarlo vacío.</p></div>
-        <div class="setup-section"><div class="setup-heading"><h2>Especialización</h2><span>Qué quieres construir</span></div><div class="setup-list">
-          ${TRACKS.map(t=>`<button class="setup-choice ${C.track===t.id?'sel':''}" data-tr="${t.id}"><span class="si">${t.ic}</span><span><b>${t.n}</b><em>${t.d}</em></span></button>`).join('')}
+        <div class="setup-section">
+          <div class="fl"><label for="nm">Nombre en el juego</label><input type="text" id="nm" placeholder="Alex" maxlength="18" value="${escapeHtml(C.name)}"></div>
+          <div class="faces" role="group" aria-label="Elige tu avatar">${portraits.map(([name],i)=>`<button data-face="${i}" aria-label="Avatar de ${name}" aria-pressed="${C.avatar===i}">${portrait(i)}</button>`).join('')}</div>
+        </div>
+        <div class="setup-section"><div class="setup-heading"><h2>Especialización</h2><span>Tu campo de trabajo</span></div><div class="setup-list">
+          ${TRACKS.map(t=>`<button class="setup-choice ${C.track===t.id?'sel':''}" data-tr="${t.id}" aria-pressed="${C.track===t.id}"><span class="si">${icon(t.id)}</span><span><b>${t.n}</b><em>${t.d}</em></span></button>`).join('')}
         </div></div>
-        <div class="setup-section"><div class="setup-heading"><h2>Estilo de carrera</h2><span>Cambia tus estadísticas iniciales</span></div><div class="setup-list">
-          ${CAREER_STYLES.map(s=>`<button class="setup-choice ${C.style===s.id?'sel':''}" data-style="${s.id}"><span class="si">${s.ic}</span><span><b>${s.n}</b><em>${s.d}</em></span></button>`).join('')}
+        <div class="setup-section"><div class="setup-heading"><h2>Estilo de carrera</h2><span>Tus puntos fuertes</span></div><div class="setup-list">
+          ${CAREER_STYLES.map(s=>`<button class="setup-choice ${C.style===s.id?'sel':''}" data-style="${s.id}" aria-pressed="${C.style===s.id}"><span class="si">${icon(s.id)}</span><span><b>${s.n}</b><em>${s.d}</em></span></button>`).join('')}
         </div></div>
-        <div class="identity-actions"><button class="backbtn" id="back">Volver</button><button class="confirmbtn" id="confirm">Empezar con 18 años</button></div>
+        <div class="identity-actions"><button class="backbtn" id="back">Volver</button><button class="confirmbtn" id="confirm">Empezar carrera ${icon('arrow')}</button></div>
       </section>
     </div>
   </main>`;
   const nameInput=document.getElementById('nm');
   const refreshPreview=()=>{
     const track=TRACKS.find(t=>t.id===C.track)||TRACKS[1],style=CAREER_STYLES.find(s=>s.id===C.style)||CAREER_STYLES[1];
-    document.getElementById('identityAvatar').textContent=(C.name.trim()||'A').slice(0,2).toUpperCase();document.getElementById('previewName').textContent=C.name.trim()||'Alex';
+    document.getElementById('identityAvatar').innerHTML=portrait(C.avatar);document.getElementById('previewName').textContent=C.name.trim()||'Alex';
     document.getElementById('previewHeadline').textContent='Aspirante a '+track.n;document.getElementById('previewStyle').textContent=style.n;
     document.getElementById('previewTec').textContent=15+style.tec;document.getElementById('previewRed').textContent=4+style.red;document.getElementById('previewEnergy').textContent=Math.min(100,96+style.energy);
   };
   nameInput.oninput=()=>{C.name=nameInput.value;refreshPreview();};
   document.getElementById('controls').onclick=e=>{
-    const tr=e.target.closest('[data-tr]'),style=e.target.closest('[data-style]');
-    if(tr){C.track=tr.dataset.tr;document.querySelectorAll('[data-tr]').forEach(x=>x.classList.toggle('sel',x.dataset.tr===C.track));}
-    if(style){C.style=style.dataset.style;document.querySelectorAll('[data-style]').forEach(x=>x.classList.toggle('sel',x.dataset.style===C.style));}
-    if(tr||style)refreshPreview();
-    if(e.target.closest('#back'))creation();
+    const btn=e.target.closest('[data-face],[data-tr],[data-style]');
+    if(btn){
+      if(btn.hasAttribute('data-face'))C.avatar=Number(btn.dataset.face);
+      if(btn.dataset.tr)C.track=btn.dataset.tr;
+      if(btn.dataset.style)C.style=btn.dataset.style;
+      btn.parentElement.querySelectorAll('button').forEach(x=>{
+        x.setAttribute('aria-pressed',String(x===btn));
+        x.classList.toggle('sel',x===btn);
+      });
+      refreshPreview();
+    }
+    if(e.target.closest('#back')){
+      if(IS_CHALLENGE){C.era=ERAS.find(e=>e.id===requestedEra)?.id||'2026';TARGET_SCORE=Math.max(0,Number.parseInt(START_PARAMS.get('beat'),10)||0);}
+      creation();
+    }
     if(e.target.closest('#confirm')){
       C.name=nameInput.value;
       if(savedGame())dialog('¿Empezar de nuevo?','<p>La nueva partida sustituirá a la que tienes guardada.</p>','Empezar',startCareer);
@@ -1050,12 +1337,12 @@ function renderRail(){
   document.getElementById('rail').innerHTML=`
     <div class="gamebar card">
       <div class="gameinfo">
-        <div class="pavatar ${G.otw?'otw':''}">${escapeHtml(G.ini)}</div>
+        <div class="pavatar ${G.otw?'otw':''}">${portrait(C.avatar)}</div>
         <div class="bioline"><b>${escapeHtml(G.name)} <span>· ${G.age} años</span></b><small>${role}</small></div>
         <button type="button" class="profile-toggle" aria-expanded="false" aria-controls="more-stats">Perfil ${icon('down')}</button>
       </div>
       <div class="quickstats">
-        <div class="quickstat"><span>Nivel</span><strong>${L.lvl}</strong></div>
+        <button class="quickstat career-level" aria-label="Nivel ${L.lvl}. Ver próximos ascensos"><span>Nivel</span><strong>${L.lvl} <i>↗</i></strong></button>
         <div class="quickstat energy ${G.energy<35?'low':''}"><span>Energía</span><strong>${Math.round(G.energy)}%</strong></div>
         <div class="quickstat"><span>Sueldo</span><strong>${G.salary}k€</strong></div>
         <div class="quickstat"><span>Seguidores</span><strong>${fmtK(G.followers)}</strong></div>
@@ -1089,6 +1376,12 @@ function renderRail(){
         </div>
       </div>
     </div>`;
+  document.querySelector('.career-level').onclick=()=>{
+    const next=LEVELS[G.levelIdx+1];
+    const info=next?'Te faltan <b>'+(next.xp-G.xp)+' XP</b> para el siguiente nivel. El puesto, el equipo y tus decisiones determinan cuánto avanzas.':'Has llegado a la cima de tu carrera.';
+    dialog('Tu escalera profesional','<p>'+info+'</p><div class="levels">'+LEVELS.map((l,i)=>
+      `<div class="${i===G.levelIdx?'current':''}"><span>${l.lvl}</span><b>${G.mgmt&&MGMT_LEVELS[i]||l.t}</b><small>${i===G.levelIdx?'Tú · '+G.xp:l.xp} XP</small></div>`).join('')+'</div>');
+  };
   const toggle=document.querySelector('.profile-toggle'),details=document.getElementById('more-stats');
   toggle.onclick=()=>{
     details.hidden=!details.hidden;
@@ -1142,7 +1435,8 @@ function careerProjects(){
 }
 function beginCycle(route,i){
   choices.push(i);
-  G.cycleStart={year:G.year,tec:G.tec,followers:G.followers,energy:G.energy,xp:G.xp,level:G.levelIdx,score:playerScore(),rank:cohortTable().findIndex(r=>r.me)+1};
+  const trophies=computeTrophies().map(t=>t.earned);
+  G.cycleStart={trophies,year:G.year,tec:G.tec,followers:G.followers,energy:G.energy,xp:G.xp,level:G.levelIdx,score:playerScore(),rank:cohortTable().findIndex(r=>r.me)+1};
   G.collectingCycle=true;G.cycleNotes=[];G.routes=null;
   G.lastRoute={id:route.id,kind:route.kind,t:route.t,target:route.target?.n};
 }
@@ -1220,7 +1514,7 @@ function renderControls(){
     <div class="careerhead"><span class="eyebrow">${stage.n} · ${G.age} años</span><h2>${title}</h2></div>
     ${G.energy<35?'<div class="warning">Energía baja. Te costará más cambiar de trabajo o conseguir una subida.</div>':''}
     <div class="careeropts">${G.routes.map((r,i)=>`<button class="careeropt ${r.id}" data-route="${i}">
-      <span class="ico ico${i}">${r.ic}</span><span class="copy"><span class="kind">${r.kind}</span><b>${r.t}</b><small>${r.e}</small></span><span class="arr">${icon('arrow')}</span>
+      <span class="ico ico${i}">${optionIcon(r)}</span><span class="copy"><span class="kind">${r.kind}</span><b>${r.t}</b><small>${r.e}</small></span><span class="arr">${icon('arrow')}</span>
     </button>`).join('')}</div>
   </section>
   ${G.turns>=18?'<div style="text-align:center"><button class="retirebtn" id="ret">Retirarte antes de tiempo</button></div>':''}`;
@@ -1239,6 +1533,8 @@ function renderRecap(){
       <div class="result-meta"><b>${s.from}–${s.to}</b> ${odds?'<span>· '+odds+'</span>':''}</div>
       <div class="headline">${s.title}${s.levelUp?' <small>↑ '+LEVELS[G.levelIdx].lvl+'</small>':''}</div>
       <div class="deltas">${deltas.map(([v,u])=>'<span class="'+(Math.round(v)<0?'loss':'')+'">'+signed(v)+' '+u+'</span>').join('')}</div>
+      ${s.achievements.map(t=>`<div class="won">${icon("trophy")} Logro desbloqueado · ${t.n}</div>`).join("")}
+      ${scoreComparison()}
       ${s.twist?'<div class="newsflash">⚡ '+s.twist+'</div>':''}
       ${s.burnout?'<div class="newsflash">Baja por agotamiento. Vuelves con energía, pero este ciclo no ganas experiencia.</div>':''}
     </div>`:'';
@@ -1251,7 +1547,7 @@ function renderStandings(){
     <section class="board card">
       <div class="boardtitle"><b>Tu promoción</b>${target||(gain?'<span>'+signed(gain)+' en la clasificación</span>':'<span>Clasificación en directo</span>')}</div>
       ${rows.map((r,i)=>`<div class="rankrow ${r.me?'mine':''}">
-        <span>${i+1}º</span><span class="rival-avatar" style="background:${r.col}">${escapeHtml(r.ini)}</span>
+        <span>${i+1}º</span><span class="rival-avatar" style="background:${r.col}">${rivalPortrait(r)}</span>
         <strong>${r.me?'Tú':r.n}</strong><small>${r.club}</small><b>${r.score} pts</b></div>`).join('')}
     </section>`;
 }
@@ -1392,9 +1688,10 @@ function playCycle(){
     followers:G.followers-cycleStart.followers,energy:G.energy-cycleStart.energy,points:score-cycleStart.score,
     burnout:exhausted,rankGain:cycleStart.rank-rank,levelUp:G.levelIdx>cycleStart.level,twist:summary.twist,
     title:summary.title,chance:G.lastRoute.chance,win:G.lastRoute.win};
-  G.seasons.push({from:G.lastCycle.from,to:G.year,age:G.age,club:G.club.n,role:levelName(),
+  G.seasons.push({score,audience:G.side?.subs||0,management:G.mgmt,levelIndex:G.levelIdx,leadingRival:Math.max(...G.rivals.map(r=>r.score)),from:G.lastCycle.from,to:G.year,age:G.age,club:G.club.n,role:levelName(),
     level:LEVELS[G.levelIdx].lvl,comp:comp(),followers:G.followers,route:G.lastRoute.t,
     summary:summary.log,post:summary.post,normal:summary.normal,points:G.lastCycle.points});
+  G.lastCycle.achievements=computeTrophies().filter((t,i)=>t.earned&&!cycleStart.trophies[i]);
   post({author:AUTHORS.me,tag:'RESUMEN DE CICLO',tagCls:summary.tagCls,text:summary.post,summary:true,
     summaryDelta:G.lastCycle.followers,normalText:summary.normal});
   G.cycleStart=null;G.cycleNotes=[];
@@ -1844,22 +2141,56 @@ function challengeLink(score=0){
   return u.toString();
 }
 
-function buildShareCard({arch,score,url}){
+async function buildShareCard({arch,score,url}){
   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1080;
-  const x=canvas.getContext('2d'),grad=x.createLinearGradient(0,0,1080,1080);
-  grad.addColorStop(0,'#1E1930');grad.addColorStop(1,'#4326C7');x.fillStyle=grad;x.fillRect(0,0,1080,1080);
-  x.fillStyle='#FFB000';x.beginPath();x.arc(920,120,205,0,Math.PI*2);x.fill();
-  x.fillStyle='#1E1930';[[815,190],[845,155],[875,120]].forEach(([sx,sy])=>x.fillRect(sx,sy,82,18));x.beginPath();x.arc(970,82,18,0,Math.PI*2);x.fill();
-  x.fillStyle='#FFFFFF';x.font='900 58px Inter, Arial';x.fillText('THE LADDER',72,100);
-  x.fillStyle='#FFCF66';x.font='700 24px Inter, Arial';x.fillText('SUBE. DECIDE. SOBREVIVE.',75,145);
-  x.textAlign='center';x.font='110px Arial';x.fillText(arch.ic,540,340);
-  x.fillStyle='#FFFFFF';x.font='900 64px Inter, Arial';x.fillText(arch.n,540,430,980);
-  x.fillStyle='#FFCF66';x.font='900 170px Inter, Arial';x.fillText(String(score),540,640);
-  x.fillStyle='#FFFFFF';x.font='800 26px Inter, Arial';x.fillText('PUNTOS',540,685);
+  const x=canvas.getContext('2d');
+  const ink='#211939',gold='#ffd159',light='#e1d9ff';
+  const label=(text,left,y,size,color='#fff',weight=750,max=925)=>{
+    x.fillStyle=color;x.font=weight+' '+size+'px Inter, Arial, sans-serif';x.fillText(text,left,y,max);
+  };
+  const rect=(left,top,w,h,r,color)=>{
+    x.beginPath();x.roundRect(left,top,w,h,r);x.fillStyle=color;x.fill();
+  };
+  const gradient=x.createLinearGradient(0,0,1080,1080);
+  gradient.addColorStop(0,ink);gradient.addColorStop(1,'#4822c6');
+  x.fillStyle=gradient;x.fillRect(0,0,1080,1080);
+  for(let i=0;i<5;i++)rect(690+i*80,385-i*84,420,75,12,'#ffffff0d');
+  for(let i=0;i<3;i++)rect(70+i*11,109-i*16,31,9,4,'#a996ff');
+  rect(117,57,14,14,7,gold);
+  label('THE LADDER',147,106,43,'#fff',900);
+  x.textAlign='right';
+  label(C.era+' — '+G.year,1010,103,30,light);
+  x.textAlign='left';
+  label(arch.n,70,231,69,'#fff',900);
+  const rank=cohortTable().findIndex(r=>r.me)+1;
+  label(rank+'.º de tu promoción   /   '+levelName()+'   /   '+G.age+' años',73,286,31,light,600);
+  label(String(score),64,476,184,gold,900);
+  const right=x.measureText(String(score)).width+90;
+  label('PUNTOS',right,469,30,gold);
+  // Puntos al cerrar cada ciclo, a escala con el mejor rival.
+  const ceiling=Math.max(...G.seasons.flatMap(s=>[s.score,s.leadingRival]));
+  const line=(field,color,dash)=>{
+    x.beginPath();
+    G.seasons.forEach((s,i)=>{
+      const px=80+i*920/(G.seasons.length-1),py=700-174*s[field]/ceiling;
+      if(!i)x.moveTo(px,py);else x.lineTo(px,py);
+    });
+    x.lineJoin=x.lineCap='round';x.lineWidth=7;x.setLineDash(dash);x.strokeStyle=color;x.stroke();
+  };
+  line('leadingRival','#b4a2ff',[6,16]);line('score',gold,[]);
+  x.setLineDash([]);rect(990,690-174*score/ceiling,20,20,10,gold);
+  label('Tu carrera',76,737,23,gold);x.textAlign='right';
+  label('Mejor rival de cada ciclo',1008,737,23,'#c9bbff');
   const stats=[[fmtK(G.followers),'SEGUIDORES'],[G.maxComp+'k€','COMP. MÁXIMA'],[String(G.layoffs),'DESPIDOS']];
-  stats.forEach((s,i)=>{const cx=220+i*320;x.fillStyle='rgba(255,255,255,.10)';x.fillRect(cx-125,745,250,120);x.fillStyle='#FFFFFF';x.font='900 38px Inter, Arial';x.fillText(s[0],cx,795);x.fillStyle='#D8CFFF';x.font='700 17px Inter, Arial';x.fillText(s[1],cx,835);});
-  x.fillStyle='#FFFFFF';x.font='800 28px Inter, Arial';x.fillText('¿PUEDES HACERLO MEJOR?',540,950);
-  x.fillStyle='#D8CFFF';x.font='500 18px Inter, Arial';x.fillText(url?new URL(url).host:'theladder',540,995);
+  x.textAlign='center';
+  stats.forEach(([value,title],i)=>{
+    const cx=220+i*320;
+    rect(cx-148,775,296,123,20,'#ffffff1a');
+    label(value,cx,832,39,'#fff',850,270);
+    label(title,cx,869,19,light);
+  });
+  label('¿Puedes superar mi carrera?',540,976,39);
+  label(url?new URL(url).host:'Sube. Decide. Sobrevive.',540,1024,24,light,600);
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(new File([blob],'the-ladder-'+score+'.png',{type:'image/png'})):reject(new Error('No se pudo crear la tarjeta')),'image/png'));
 }
 
@@ -1876,6 +2207,7 @@ function finalCard(){
   const arch=careerArchetype(score),shareUrl=challengeLink(score);
   const cohort=cohortTable();
   const cohortRank=cohort.findIndex(r=>r.me)+1,wonTrophies=computeTrophies().filter(t=>t.earned);
+  rememberResult(cohortRank,arch.n);
   const targetLine=TARGET_SCORE?(score>TARGET_SCORE?`Superaste el reto por <b>${score-TARGET_SCORE} puntos</b>.`:score===TARGET_SCORE?'<b>Empate exacto.</b> Ni un punto de margen.':`Te faltaron <b>${TARGET_SCORE-score+1} puntos</b> para superar el reto.`):'';
   const shareText=`Me salió ${arch.ic} ${arch.n} con ${score} puntos, ${fmtK(G.followers)} seguidores y el puesto ${cohortRank}/4 de mi promoción en THE LADDER. ¿Puedes superar mi carrera?`;
   const share=shareText+(shareUrl?'\n'+shareUrl:'');
@@ -1887,13 +2219,13 @@ function finalCard(){
   <div class="cvfinal">
     <div class="post legadopost" style="border-left:4px solid var(--blue)">
       <div class="phd2">
-        <div class="pav" style="background:linear-gradient(135deg,#7D63FF,#4326C7)">${escapeHtml(G.ini)}</div>
+        <div class="pav" style="background:linear-gradient(135deg,#7D63FF,#4326C7)">${portrait(C.avatar)}</div>
         <div class="pwho"><div class="n">${escapeHtml(G.name)} <small>· ${G.age>=66?'Jubilación':'Fin de carrera'}</small></div>
         <div class="h">${L.lvl} · ${levelName()} — ${G.track.n}</div><div class="t">${G.age} años · ${C.era}–${G.year}</div></div>
       </div>
       <div class="archetype"><em>${arch.ic}</em><b>${arch.n}</b><span>${arch.d}</span></div>
       <div class="scoreline"><b class="num">${score}</b><span>puntos</span><div class="record">${isRecord?'🏆 Nuevo récord personal':'Récord personal: '+best}</div></div>
-      <div class="weekly-result">${GAME_MODE==='weekly'?`📅 Reto ${WEEKLY_ID} · <b>${cohortRank}.º de tu promoción</b>`:`🎓 <b>${cohortRank}.º de tu promoción</b>`}${targetLine?'<br>'+targetLine:''}</div>
+      <div class="weekly-result">${GAME_MODE==='weekly'?`📅 Reto ${RUN_SEED===WEEKLY_SEED?WEEKLY_ID:'semanal'} · <b>${cohortRank}.º de tu promoción</b>`:`🎓 <b>${cohortRank}.º de tu promoción</b>`}${targetLine?'<br>'+targetLine:''}</div>
       <div class="viralstats">
         <div class="viralstat"><b>${fmtK(G.followers)}</b><span>Seguidores</span></div>
         <div class="viralstat"><b>${G.maxComp}k€</b><span>Comp. máxima</span></div>
@@ -1905,9 +2237,9 @@ function finalCard(){
         <button class="btn sec" id="same">Repetir partida</button><button class="btn sec" id="again">Nueva vida</button>
       </div>
       <div class="bestmove"><b>Tu mejor ciclo · ${signed(bestMove.points)} puntos</b><br>${bestMove.route} · ${bestMove.from}–${bestMove.to}</div>
-      <div class="last-edition"><div id="recap"></div><div id="feed"></div></div>
+      <div class="last-edition">${scoreChart()}<div id="recap"></div><div id="feed"></div></div>
       <section class="final-trophies"><h3>🏆 Vitrina · ${wonTrophies.length}/${computeTrophies().length}</h3><div class="final-trophy-grid">${computeTrophies().map(t=>`<div class="final-trophy ${t.earned?'':'locked'}"><em>${t.earned?t.ic:'?'}</em><b>${t.earned?t.n:t.secret?'Secreto':'Bloqueado'}</b></div>`).join('')}</div></section>
-      <section class="final-rivals"><h3>Tu promoción al final</h3>${cohort.map((r,i)=>`<div class="final-rival"><span class="rival-avatar" style="background:${r.col}">${escapeHtml(r.ini)}</span><span><b>${i+1}. ${escapeHtml(r.n)}${r.me?' · TÚ':''}</b><br>${r.club}</span><b>${r.score} pts</b></div>`).join('')}</section>
+      <section class="final-rivals"><h3>Tu promoción al final</h3>${cohort.map((r,i)=>`<div class="final-rival"><span class="rival-avatar" style="background:${r.col}">${rivalPortrait(r)}</span><span><b>${i+1}. ${escapeHtml(r.n)}${r.me?' · TÚ':''}</b><br>${r.club}</span><b>${r.score} pts</b></div>`).join('')}</section>
       <details class="result-more"><summary>Ver carrera completa</summary>
         <div class="cvgrid">
           <div><span>Edad final</span><b>${G.age}</b></div><div><span>Energía</span><b>${Math.round(G.energy)}</b></div>
@@ -1953,7 +2285,7 @@ function finalCard(){
     }
   };
   document.getElementById('same').onclick=()=>{
-    try{sessionStorage.setItem('the-ladder-replay',JSON.stringify({name:G.name,track:C.track,style:C.style,era:C.era}))}catch{}
+    try{sessionStorage.setItem('the-ladder-replay',JSON.stringify({name:G.name,avatar:C.avatar,track:C.track,style:C.style,era:C.era}))}catch{}
     const next=new URL(location.href);
     next.search='';next.hash='';
     next.searchParams.set('seed',String(RUN_SEED));next.searchParams.set('era',String(C.era));
@@ -1968,7 +2300,7 @@ function finalCard(){
 let replay=null;
 try{replay=JSON.parse(sessionStorage.getItem('the-ladder-replay')||sessionStorage.getItem('open2work-replay'));sessionStorage.removeItem('the-ladder-replay');sessionStorage.removeItem('open2work-replay');}catch(err){}
 if(replay&&typeof replay.name==='string'){
-  C.name=replay.name;
+  C.name=replay.name.slice(0,18);C.avatar=portraitId(replay.avatar);
   if(TRACKS.some(t=>t.id===replay.track))C.track=replay.track;
   if(CAREER_STYLES.some(s=>s.id===replay.style))C.style=replay.style;
   if(ERAS.some(e=>e.id===String(replay.era)))C.era=String(replay.era);
